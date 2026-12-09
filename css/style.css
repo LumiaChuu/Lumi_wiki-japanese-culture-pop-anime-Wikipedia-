@@ -1,0 +1,173 @@
+/* Wikipedia Budaya Jepang — Gaya Wikipedia klasik (sederhana) */
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #202122;
+  background: #fff;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+a { color: #0645ad; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:visited { color: #0b0080; }
+
+#wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+#header {
+  padding: 16px 0 8px;
+  border-bottom: 1px solid #a2a9b1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+#p-logo #logo {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #000;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+#p-logo #logo:hover { text-decoration: none; }
+
+#tagline {
+  font-size: 0.85em;
+  color: #54595d;
+  margin-top: 4px;
+}
+
+#search {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+#searchform { display: flex; gap: 6px; }
+#searchInput {
+  padding: 4px 8px;
+  border: 1px solid #a2a9b1;
+  border-radius: 2px;
+  font-size: 0.9em;
+  min-width: 200px;
+}
+#searchButton {
+  padding: 4px 10px;
+  background: #f8f9fa;
+  border: 1px solid #a2a9b1;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+#searchButton:hover { background: #eaecf0; }
+#searchResults {
+  position: absolute;
+  margin-top: 6px;
+  width: 260px;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid #a2a9b1;
+  background: #fff;
+  display: none;
+  z-index: 50;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+}
+#searchResults a {
+  display: block;
+  padding: 6px 10px;
+  color: #202122;
+  text-decoration: none;
+  border-bottom: 1px solid #eaecf0;
+}
+#searchResults a:hover { background: #eaecf0; text-decoration: none; }
+
+/* ---------- Content ---------- */
+#content {
+  display: flex;
+  flex: 1;
+  gap: 24px;
+  padding: 20px 0;
+}
+
+#mw-nav {
+  width: 200px;
+  flex-shrink: 0;
+  font-size: 0.9em;
+}
+#mw-nav ul { list-style: none; padding: 0; margin: 0; }
+#mw-nav li { margin: 4px 0; }
+#mw-nav a { display: block; padding: 4px 6px; border-radius: 2px; }
+#mw-nav a:hover { background: #eaecf0; text-decoration: none; }
+
+#mw-content { flex: 1; min-width: 0; }
+
+.firstHeading {
+  font-size: 1.8em;
+  font-weight: bold;
+  margin: 0 0 12px;
+  color: #000;
+}
+
+.mw-parser-output h2 {
+  font-size: 1.5em;
+  margin: 24px 0 8px;
+  border-bottom: 1px solid #a2a9b1;
+  padding-bottom: 4px;
+}
+.mw-parser-output h3 {
+  font-size: 1.25em;
+  margin: 20px 0 6px;
+}
+.mw-parser-output p { margin: 0 0 1em; }
+.mw-parser-output ul, .mw-parser-output ol { margin: 0 0 1em 1.5em; padding: 0; }
+.mw-parser-output li { margin: 3px 0; }
+.mw-parser-output strong { font-weight: bold; }
+.mw-parser-output em { font-style: italic; }
+
+/* Infobox (kotak info di sisi kanan) */
+.infobox {
+  border: 1px solid #a2a9b1;
+  background: #f8f9fa;
+  padding: 8px;
+  font-size: 0.9em;
+  clear: right;
+  float: right;
+  margin: 0 0 1em 1em;
+  width: 260px;
+}
+.infobox img { max-width: 100%; height: auto; display: block; margin: 0 auto 6px; }
+.infobox table { width: 100%; border-collapse: collapse; }
+.infobox td { padding: 3px 6px; vertical-align: top; }
+
+/* ---------- Footer ---------- */
+#footer {
+  border-top: 1px solid #a2a9b1;
+  padding: 12px 0;
+  font-size: 0.85em;
+  color: #54595d;
+  margin-top: auto;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  #content { flex-direction: column; }
+  #mw-nav { width: 100%; order: 2; }
+  #mw-content { order: 1; }
+  #header { flex-direction: column; align-items: stretch; }
+  #search { margin-left: 0; }
+  #searchform { justify-content: center; }
+  #searchInput { min-width: auto; flex: 1; }
+  .infobox { float: none; width: 100%; margin: 0 0 1em 0; }
+}
