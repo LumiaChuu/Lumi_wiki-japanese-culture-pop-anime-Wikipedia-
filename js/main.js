@@ -1,4 +1,4 @@
-// Wikipedia Budaya Jepang — sederhana pencarian artikel
+// Lumi-chan — pencarian artikel
 const articles = [
   { title: "Budaya Jepang", url: "articles/budaya_jepang.html" },
   { title: "Anime", url: "articles/anime.html" },
@@ -24,7 +24,7 @@ function renderResults(query) {
   if (!q) { results.style.display = "none"; return; }
   const matches = articles.filter(a => a.title.toLowerCase().includes(q));
   if (matches.length === 0) {
-    results.innerHTML = "<div style='padding:6px 10px; font-size:0.9em; color:#54595d;'>Tidak ditemukan</div>";
+    results.innerHTML = "<div style='padding:6px 10px; font-size:0.9em; color:#8b008b; font-family:Comic Sans MS,cursive;'>Hmm, tidak ditemukan coba lagi ya~</div>";
     results.style.display = "block";
     return;
   }
