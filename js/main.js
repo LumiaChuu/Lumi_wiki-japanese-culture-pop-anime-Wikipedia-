@@ -452,6 +452,60 @@ const I18N = {
     h2_Artikel_Terkait: { id: "Artikel Terkait", en: "Related Articles", ja: "関連記事" },
     h2_Kategori: { id: "Kategori", en: "Categories", ja: "カテゴリ" },
     h2_Tentang_Proyek: { id: "Tentang Proyek Ini", en: "About This Project", ja: "このプロジェクトについて" },
+    // --- Semua heading artikel (h2) ---
+    h2_Artikel_Unggulan: { id: "Artikel Unggulan", en: "Featured Articles", ja: "特集記事" },
+    h2_Sejarah_Singkat: { id: "Sejarah Singkat", en: "Brief History", ja: "簡潔な歴史" },
+    h2_Pengaruh_Global: { id: "Pengaruh Global", en: "Global Influence", ja: "グローバルな影響" },
+    h2_Webring_Lumi: { id: "Webring Lumi-chan 💖", en: "Lumi-chan Webring 💖", ja: "Lumi-chan ウェブリング 💖" },
+    h2_Visi_Misi: { id: "Visi & Misi", en: "Vision & Mission", ja: "ビジョンとミッション" },
+    h2_Upacara_Teh: { id: "Upacara Teh (Sadō)", en: "Tea Ceremony (Sadō)", ja: "茶道（Sadō）" },
+    h2_Unit_731: { id: "Unit 731 — Eksperimen Manusia", en: "Unit 731 — Human Experiments", ja: "731部隊 — 人体実験" },
+    h2_Tingkat_Kesopanan: { id: "Tingkat Kesopanan (Keigo)", en: "Politeness Level (Keigo)", ja: "敬語のレベル（Keigo）" },
+    h2_Teknologi_Digunakan: { id: "Teknologi yang Digunakan", en: "Technology Used", ja: "使用された技術" },
+    h2_Studio_Anime: { id: "Studio Anime Terkenal", en: "Famous Anime Studios", ja: "有名なアニメスタジオ" },
+    h2_Situs_Teman: { id: "Situs Teman & Referensi", en: "Friend Sites & References", ja: "友達サイトと参考文献" },
+    h2_Sistem_Tulisan: { id: "Sistem Tulisan", en: "Writing System", ja: "文字体系" },
+    h2_Shinto: { id: "Shinto", en: "Shinto", ja: "神道" },
+    h2_Shinkansen: { id: "Shinkansen — Kereta Api Cepat", en: "Shinkansen — Bullet Train", ja: "新幹線 — 速い列車" },
+    h2_Seni_Rupa: { id: "Seni Rupa", en: "Fine Arts", ja: "美術" },
+    h2_Sejarah_Anime: { id: "Sejarah Anime", en: "History of Anime", ja: "アニメの歴史" },
+    h2_Samurai_Shogun: { id: "Samurai dan Shogun", en: "Samurai and Shogun", ja: "侍と将軍" },
+    h2_Romusha: { id: "Romusha — Paksa Kerja", en: "Romusha — Forced Labor", ja: "ロムシャ — 強制労働" },
+    h2_Perusahaan_Teknologi: { id: "Perusahaan Teknologi Terkenal", en: "Famous Technology Companies", ja: "有名なテクノロジー企業" },
+    h2_Pertunjukan_Tradisional: { id: "Pertunjukan Tradisional", en: "Traditional Performing Arts", ja: "伝統的な芸能" },
+    h2_Periode_Utama: { id: "Periode-periode Utama", en: "Major Periods", ja: "主要な時代" },
+    h2_Penggunaan_Saat_Ini: { id: "Penggunaan Saat Ini", en: "Current Usage", ja: "現在の使用" },
+    h2_Pengaruh_Budaya: { id: "Pengaruh Terhadap Budaya", en: "Cultural Influence", ja: "文化への影響" },
+    h2_Pengakuan_Pasca_Perang: { id: "Pengakuan Pasca Perang", en: "Post-War Recognition", ja: "戦後承認" },
+    h2_Pembantaian_Nanking: { id: "Pembantaian Nanking", en: "Nanking Massacre", ja: "南京虐殺" },
+    h2_Obi_Aksesori: { id: "Obi dan Aksesori", en: "Obi and Accessories", ja: "帯とアクセサリー" },
+    h2_Nilai_Budaya: { id: "Nilai Budaya", en: "Cultural Values", ja: "文化的価値" },
+    h2_Modernisasi_Meiji: { id: "Modernisasi Meiji", en: "Meiji Modernization", ja: "明治の近代化" },
+    h2_Minuman_Tradisional: { id: "Minuman Tradisional", en: "Traditional Beverages", ja: "伝統的な飲み物" },
+    h2_Mengapa_Lumi: { id: 'Mengapa "Lumi-chan"?', en: 'Why "Lumi-chan"?', ja: 'なぜ「Lumi-chan」？' },
+    h2_Matsuri_Terkenal: { id: "Matsuri Terkenal", en: "Famous Festivals", ja: "有名な祭り" },
+    h2_Manga_Terkenal: { id: "Manga Terkenal di Dunia", en: "Famous Manga Worldwide", ja: "世界で有名なマンガ" },
+    h2_Makna_Matsuri: { id: "Makna Matsuri", en: "Meaning of Matsuri", ja: "祭りの意味" },
+    h2_Makanan_Populer: { id: "Makanan Populer", en: "Popular Foods", ja: "人気のある食べ物" },
+    h2_Kontak_Lumi: { id: "Kontak Lumi-chan", en: "Contact Lumi-chan", ja: "Lumi-chanに連絡" },
+    h2_Kerajinan_Tangan: { id: "Kerajinan Tangan", en: "Handicrafts", ja: "手工芸" },
+    h2_Kepastian_Makan: { id: "Kepastian dan Etiquette Makan", en: "Food Safety and Dining Etiquette", ja: "食品安全と食事マナー" },
+    h2_Kempeitai: { id: "Kempeitai — Polisi Militer", en: "Kempeitai — Military Police", ja: "憲兵隊 — 軍事警察" },
+    h2_Kata_Kata_Dasar: { id: "Kata-Kata Dasar", en: "Basic Words", ja: "基本単語" },
+    h2_Jepang_Modern: { id: "Jepang Modern", en: "Modern Japan", ja: "現代日本" },
+    h2_Jenis_Pakaian: { id: "Jenis-Jenis Pakaian", en: "Types of Clothing", ja: "衣服の種類" },
+    h2_Ianfu: { id: "Ianfu — Sistem Seksual Militer", en: "Ianfu — Military Sexual Slavery System", ja: "慰安婦 — 軍事性奴隷制度" },
+    h2_Hubungan_Anime: { id: "Hubungan dengan Anime", en: "Relationship with Anime", ja: "アニメとの関係" },
+    h2_Harmoni: { id: "Harmoni Keduanya", en: "Harmony of Both", ja: "両者の調和" },
+    h2_Genre_Subkategori: { id: "Genre dan Subkategori", en: "Genre and Subcategories", ja: "ジャンルとサブカテゴリ" },
+    h2_Genre_Demografi: { id: "Genre dan Demografi", en: "Genre and Demographics", ja: "ジャンルと人口統計" },
+    h2_Genre_Populer: { id: "Genre Populer", en: "Popular Genres", ja: "人気ジャンル" },
+    h2_Elemen_Budaya: { id: "Elemen-Elemen Utama Budaya Jepang", en: "Main Elements of Japanese Culture", ja: "日本文化の主要要素" },
+    h2_Ciri_Matsuri: { id: "Ciri-Ciri Matsuri", en: "Characteristics of Matsuri", ja: "祭りの特徴" },
+    h2_Buddha: { id: "Buddha", en: "Buddha", ja: "仏陀" },
+    h2_Budaya_Game: { id: "Budaya Game dan Elektronik", en: "Game and Electronics Culture", ja: "ゲームと電子機器文化" },
+    h2_Bidang_Unggulan: { id: "Bidang-Bidang Unggulan", en: "Fields of Excellence", ja: "優秀分野" },
+    h2_Artis_Grup: { id: "Artis dan Grup Terkenal", en: "Famous Artists and Groups", ja: "有名なアーティストとグループ" },
     last_Updated: { id: "Terakhir diperbarui", en: "Last updated", ja: "最終更新" },
     // --- Judul halaman (firstHeading) ---
     h1_Home: { id: "Selamat datang di Lumi-chan ✧", en: "Welcome to Lumi-chan ✧", ja: "Lumi-chanへようこそ ✧" },
@@ -473,7 +527,50 @@ const I18N = {
     h1_Seni: { id: "Seni Tradisional Jepang ✧", en: "Traditional Japanese Arts ✧", ja: "日本の伝統芸能 ✧" },
     h1_Teknologi: { id: "Teknologi Jepang ✧", en: "Japanese Technology ✧", ja: "日本の技術 ✧" },
     h1_UnderConstruction: { id: "Under Construction 🚧", en: "Under Construction 🚧", ja: "建設中 🚧" },
+    // --- Judul halaman untuk <title> ---
+    title_Home: { id: "Lumi-chan — Kawaii Jepang Corner", en: "Lumi-chan — Kawaii Japan Corner", ja: "Lumi-chan — カワイイジャパン・コーナー" },
+    title_404: { id: "404 — Tidak Ditemukan — Lumi-chan", en: "404 — Page Not Found — Lumi-chan", ja: "404 — ページが見つかりません — Lumi-chan" },
+    title_About: { id: "Tentang Lumi-chan — Lumi-chan", en: "About Lumi-chan — Lumi-chan", ja: "Lumi-chanについて — Lumi-chan" },
+    title_Agama: { id: "Shinto dan Buddha — Lumi-chan", en: "Shinto and Buddhism — Lumi-chan", ja: "神道と仏教 — Lumi-chan" },
+    title_Anime: { id: "Anime — Lumi-chan", en: "Anime — Lumi-chan", ja: "アニメ — Lumi-chan" },
+    title_Bahasa: { id: "Bahasa Jepang — Lumi-chan", en: "Japanese Language — Lumi-chan", ja: "日本語 — Lumi-chan" },
+    title_Budaya: { id: "Budaya Jepang — Lumi-chan", en: "Japanese Culture — Lumi-chan", ja: "日本文化 — Lumi-chan" },
+    title_Festival: { id: "Festival (Matsuri) — Lumi-chan", en: "Japanese Festivals (Matsuri) — Lumi-chan", ja: "日本の祭り（マツリ） — Lumi-chan" },
+    title_Guestbook: { id: "Buku Tamu — Lumi-chan", en: "Lumi-chan Guestbook — Lumi-chan", ja: "Lumi-chan ゲストブック — Lumi-chan" },
+    title_Jpop: { id: "Musik J-Pop — Lumi-chan", en: "J-Pop Music — Lumi-chan", ja: "J-Pop音楽 — Lumi-chan" },
+    title_Kimono: { id: "Pakaian Tradisional — Lumi-chan", en: "Traditional Japanese Clothing — Lumi-chan", ja: "日本の伝統衣装 — Lumi-chan" },
+    title_Links: { id: "Link & Webring — Lumi-chan", en: "Links & Webring — Lumi-chan", ja: "リンクとウェブリング — Lumi-chan" },
+    title_Makanan: { id: "Masakan Jepang — Lumi-chan", en: "Japanese Cuisine — Lumi-chan", ja: "日本料理 — Lumi-chan" },
+    title_Manga: { id: "Manga — Lumi-chan", en: "Manga — Lumi-chan", ja: "マンガ — Lumi-chan" },
+    title_Sejarah: { id: "Sejarah Jepang — Lumi-chan", en: "History of Japan — Lumi-chan", ja: "日本史 — Lumi-chan" },
+    title_Sejarah_Gelap: { id: "Sejarah Gelap Jepang — Lumi-chan", en: "Dark History of Japan — Lumi-chan", ja: "日本の暗黒史 — Lumi-chan" },
+    title_Seni: { id: "Seni Tradisional — Lumi-chan", en: "Traditional Japanese Arts — Lumi-chan", ja: "日本の伝統芸能 — Lumi-chan" },
+    title_Teknologi: { id: "Teknologi Jepang — Lumi-chan", en: "Japanese Technology — Lumi-chan", ja: "日本の技術 — Lumi-chan" },
+    title_UnderConstruction: { id: "Under Construction — Lumi-chan", en: "Under Construction — Lumi-chan", ja: "建設中 — Lumi-chan" },
   },
+};
+
+/* Peta judul halaman (h1 key) -> kunci terjemahan <title> */
+const TITLE_KEY_MAP = {
+  h1_Home: "title_Home",
+  h1_404: "title_404",
+  h1_About: "title_About",
+  h1_Agama: "title_Agama",
+  h1_Anime: "title_Anime",
+  h1_Bahasa: "title_Bahasa",
+  h1_Budaya: "title_Budaya",
+  h1_Festival: "title_Festival",
+  h1_Guestbook: "title_Guestbook",
+  h1_Jpop: "title_Jpop",
+  h1_Kimono: "title_Kimono",
+  h1_Links: "title_Links",
+  h1_Makanan: "title_Makanan",
+  h1_Manga: "title_Manga",
+  h1_Sejarah: "title_Sejarah",
+  h1_Sejarah_Gelap: "title_Sejarah_Gelap",
+  h1_Seni: "title_Seni",
+  h1_Teknologi: "title_Teknologi",
+  h1_UnderConstruction: "title_UnderConstruction",
 };
 
 /* ---------- Bahasa tersimpan ---------- */
@@ -526,6 +623,15 @@ function applyLanguage(lang) {
   // Placeholder pencarian
   const input = document.getElementById("searchInput");
   if (input) input.placeholder = I18N.t.search_Placeholder[lang] || I18N.t.search_Placeholder.id;
+  // Terjemahkan <title> berdasarkan h1 yang ada di halaman
+  const h1 = document.querySelector(".firstHeading[data-i18n]");
+  if (h1) {
+    const h1Key = h1.getAttribute("data-i18n");
+    const titleKey = TITLE_KEY_MAP[h1Key];
+    if (titleKey && I18N.t[titleKey] && I18N.t[titleKey][lang]) {
+      document.title = I18N.t[titleKey][lang];
+    }
+  }
 }
 
 /* ---------- Ganti bahasa ---------- */
@@ -571,7 +677,15 @@ function updateLangSelector(lang) {
 
 function initLanguage() {
   buildLangSelector();
-  setLanguage(getSavedLang());
+  const saved = localStorage.getItem(I18N.storageKey);
+  let lang = saved;
+  if (!lang) {
+    // Deteksi bahasa browser saat pertama kali kunjungan
+    const browserLang = (navigator.language || navigator.userLanguage || "id").slice(0, 2);
+    lang = I18N.langs.includes(browserLang) ? browserLang : I18N.defaultLang;
+    localStorage.setItem(I18N.storageKey, lang);
+  }
+  setLanguage(lang);
 }
 
 /* ---------- Confetti ---------- */
