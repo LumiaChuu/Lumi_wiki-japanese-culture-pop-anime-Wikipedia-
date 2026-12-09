@@ -17,22 +17,23 @@
     <div id="search">
       <form action="#" id="searchform">
         <input type="text" id="searchInput" placeholder="Cari artikel...">
-        <button type="submit" id="searchButton">Cari</button>
+        <button type="submit" id="searchButton" data-i18n="search_Button">Cari</button>
       </form>
       <div id="searchResults"></div>
     </div>
     <div id="tagline">Semua tentang Jepang dengan gaya lucu dan retro ✧</div>
     <div style="margin-left:auto; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-      <a href="#" class="random-btn" id="randomBtn">✨ Artikel Acak</a>
-      <a href="#" class="music-toggle" onclick="toggleMusic(this); return false;"><span class="dot"></span> Musik</a>
-      <span class="visitor-info">Kunjungan: <span class="visitor-count">000000</span></span>
+      <a href="#" class="random-btn" id="randomBtn" data-i18n="btn_Random">✨ Artikel Acak</a>
+      <a href="#" class="music-toggle" onclick="toggleMusic(this); return false;"><span class="dot"></span><span data-i18n="btn_Music">Musik</span></a>
+      <span class="visitor-info"><span data-i18n="lbl_Visitor">Kunjungan:</span> <span class="visitor-count">000000</span></span>
       <div class="theme-switcher-container">
-        <span style="font-family:'Comic Sans MS',cursive; font-size:0.8em; color:var(--text-subtle); margin-right:4px;">Tema:</span>
+        <span style="font-family:'Comic Sans MS',cursive; font-size:0.8em; color:var(--text-subtle); margin-right:4px;" data-i18n="lbl_Theme">Tema:</span>
         <span class="theme-chip pink" data-theme="pink" title="Pink Kawaii"></span>
         <span class="theme-chip blue" data-theme="blue" title="Blue Ocean"></span>
         <span class="theme-chip green" data-theme="green" title="Green Tea"></span>
         <span class="theme-chip purple" data-theme="purple" title="Purple Night"></span>
       </div>
+      <div class="lang-switcher-container"></div>
     </div>
   </div>
 
@@ -42,7 +43,7 @@
     </div>
 
     <div id="mw-content">
-      <h1 class="firstHeading">Bahasa Jepang ✧</h1>
+      <h1 class="firstHeading" data-i18n="h1_Bahasa">Bahasa Jepang ✧</h1>
       <div class="mw-parser-output">
         <p>
           <b>Bahasa Jepang</b> (Nihongo) adalah bahasa utama yang digunakan di Jepang. Bahasa ini dikenal memiliki sistem tulisan yang unik, yaitu kombinasi dari tiga jenis karakter: <b>hiragana</b>, <b>katakana</b>, dan <b>kanji</b>. Bahasa Jepang juga memiliki tingkat kesopanan yang kompleks, yang menampilkan nilai rasa hormat masyarakat Jepang. Lumi lagi belajar bahasa Jepang~
@@ -88,7 +89,7 @@
           Bahasa Jepang diminati banyak orang di seluruh dunia karena popularitas anime, manga, dan J-Pop. Banyak sekolah dan kursus bahasa Jepang yang dibuka di berbagai negara, termasuk Indonesia. Uji kemahiran bahasa Jepang dikenal dengan <i>JLPT</i> (Japanese-Language Proficiency Test).
         </p>
 
-        <h2>Artikel Terkait</h2>
+        <h2 data-i18n="h2_Artikel_Terkait">Artikel Terkait</h2>
         <ul>
           <li><a href="budaya_jepang.html">Budaya Jepang</a></li>
           <li><a href="anime.html">Anime</a></li>
@@ -103,10 +104,10 @@
 
   <footer id="footer">
     <p>Lumi-chan — Kawaii Jepang Corner. <span class="hit-counter">Pengunjung: <span class="visitor-count">000000</span></span> <br>
-    <a href="../index.html">Beranda</a> &bull;
-    <a href="guestbook.html">Buku Tamu</a> &bull;
-    <a href="links.html">Webring &amp; Link</a> &bull;
-    <a href="under-construction.html">Under Construction</a></p>
+    <a href="../index.html" data-i18n="nav_Beranda">Beranda</a> &bull;
+    <a href="guestbook.html" data-i18n="footer_Guestbook">Buku Tamu</a> &bull;
+    <a href="links.html" data-i18n="footer_Webring">Webring <a href="links.html">Webring &amp; Link</a>amp; Link</a> &bull;
+    <a href="under-construction.html" data-i18n="footer_UnderConstruction">Under Construction</a></p>
   </footer>
 </div>
 <script src="../js/main.js"></script>

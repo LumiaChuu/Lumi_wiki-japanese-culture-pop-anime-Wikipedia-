@@ -202,7 +202,7 @@ function renderNav() {
       const li = document.createElement("li");
       const link = document.createElement("a");
       link.href = navUrl(article.url);
-      link.textContent = article.title;
+      link.textContent = navLabel(article.title, currentLang());
       if (article.url.split("/").pop() === current) {
         link.classList.add("active");
         link.style.background = "var(--bg-infobox-head)";
@@ -393,6 +393,183 @@ function initKeyboardShortcuts() {
   });
 }
 
+/* ========================================
+   FITUR BARU: Terjemahan / i18n (id default, en, ja)
+   Satu objek terjemahan untuk seluruh UI chrome.
+   Elemen yang boleh diterjemahi ditandai atribut data-i18n="kunci".
+   ======================================== */
+const I18N = {
+  defaultLang: "id",
+  langs: ["id", "en", "ja"],
+  storageKey: "lumichan_lang",
+  // kunci -> { id, en, ja }
+  t: {
+    // --- Navigasi (diganti secara dinamis oleh renderNav) ---
+    nav_Beranda: { id: "Beranda", en: "Home", ja: "ホーム" },
+    nav_Budaya_Jepang: { id: "Budaya Jepang", en: "Japanese Culture", ja: "日本文化" },
+    nav_Anime: { id: "Anime", en: "Anime", ja: "アニメ" },
+    nav_Manga: { id: "Manga", en: "Manga", ja: "マンガ" },
+    nav_Musik_JPop: { id: "Musik J-Pop", en: "J-Pop Music", ja: "J-Pop音楽" },
+    nav_Masakan_Jepang: { id: "Masakan Jepang", en: "Japanese Cuisine", ja: "日本料理" },
+    nav_Pakaian_Tradisional: { id: "Pakaian Tradisional", en: "Traditional Clothing", ja: "伝統衣装" },
+    nav_Festival: { id: "Festival (Matsuri)", en: "Festival (Matsuri)", ja: "祭り（マツリ）" },
+    nav_Seni_Tradisional: { id: "Seni Tradisional", en: "Traditional Arts", ja: "伝統芸能" },
+    nav_Shinto_Buddha: { id: "Shinto dan Buddha", en: "Shinto and Buddhism", ja: "神道と仏教" },
+    nav_Bahasa_Jepang: { id: "Bahasa Jepang", en: "Japanese Language", ja: "日本語" },
+    nav_Teknologi_Jepang: { id: "Teknologi Jepang", en: "Japanese Technology", ja: "日本の技術" },
+    nav_Sejarah_Jepang: { id: "Sejarah Jepang", en: "History of Japan", ja: "日本史" },
+    nav_Tentang_Lumi: { id: "Tentang Lumi-chan", en: "About Lumi-chan", ja: "Lumi-chanについて" },
+    nav_Buku_Tamu: { id: "Buku Tamu", en: "Guestbook", ja: "ゲストブック" },
+    nav_Link_Webring: { id: "Link & Webring", en: "Links & Webring", ja: "リンクとウェブリング" },
+    // --- Header ---
+    logo: { id: "Lumi-chan", en: "Lumi-chan", ja: "Lumi-chan" },
+    tagline: { id: "Semua tentang Jepang dengan gaya lucu dan retro ✧", en: "All about Japan in cute retro style ✧", ja: "日本のことならすべて、キュートでレトロなスタイルで ✧" },
+    btn_Random: { id: "✨ Artikel Acak", en: "✨ Random Article", ja: "✨ ランダム記事" },
+    btn_Music: { id: "Musik", en: "Music", ja: "音楽" },
+    lbl_Visitor: { id: "Kunjungan:", en: "Visits:", ja: "訪問数:" },
+    lbl_Theme: { id: "Tema:", en: "Theme:", ja: "テーマ:" },
+    lbl_Language: { id: "Bahasa:", en: "Language:", ja: "言語:" },
+    // --- Pencarian ---
+    search_Placeholder: { id: "Cari artikel...", en: "Search articles...", ja: "記事を検索..." },
+    search_Button: { id: "Cari", en: "Search", ja: "検索" },
+    search_NoResults: { id: "Hmm, tidak ditemukan coba lagi ya~", en: "Hmm, not found, try again~", ja: "うーん、見つかりません。もう一度お試しください~" },
+    // --- Tombol kembali ke atas ---
+    backToTop: { id: "↑ Kembali ke Atas", en: "↑ Back to Top", ja: "↑ ページトップへ" },
+    // --- Buku tamu ---
+    gb_Name: { id: "Nama", en: "Name", ja: "名前" },
+    gb_Message: { id: "Pesan", en: "Message", ja: "メッセージ" },
+    gb_Submit: { id: "Kirim Pesan ✉️", en: "Submit ✉️", ja: "送信 ✉️" },
+    gb_Empty: { id: "Belum ada pesan. Jadilah yang pertama~", en: "No messages yet. Be the first~", ja: "まだメッセージはありません。最初のメッセージを~" },
+    // --- Footer ---
+    footer_Contact: { id: "Hubungi Lumi-chan", en: "Contact Lumi-chan", ja: "Lumi-chanに連絡" },
+    footer_Guestbook: { id: "Buku Tamu", en: "Guestbook", ja: "ゲストブック" },
+    footer_Webring: { id: "Webring & Link", en: "Webring & Links", ja: "ウェブリングとリンク" },
+    footer_UnderConstruction: { id: "Under Construction", en: "Under Construction", ja: "建設中" },
+    footer_KembaliBeranda: { id: "Kembali ke Beranda", en: "Back to Home", ja: "ホームへ戻る" },
+    // --- Judul umum ---
+    h2_Artikel_Terkait: { id: "Artikel Terkait", en: "Related Articles", ja: "関連記事" },
+    h2_Kategori: { id: "Kategori", en: "Categories", ja: "カテゴリ" },
+    h2_Tentang_Proyek: { id: "Tentang Proyek Ini", en: "About This Project", ja: "このプロジェクトについて" },
+    last_Updated: { id: "Terakhir diperbarui", en: "Last updated", ja: "最終更新" },
+    // --- Judul halaman (firstHeading) ---
+    h1_Home: { id: "Selamat datang di Lumi-chan ✧", en: "Welcome to Lumi-chan ✧", ja: "Lumi-chanへようこそ ✧" },
+    h1_404: { id: "404 — Halaman Tidak Ditemukan ✧", en: "404 — Page Not Found ✧", ja: "404 — ページが見つかりません ✧" },
+    h1_About: { id: "Tentang Lumi-chan ✧", en: "About Lumi-chan ✧", ja: "Lumi-chanについて ✧" },
+    h1_Agama: { id: "Shinto dan Buddha di Jepang ✧", en: "Shinto and Buddhism in Japan ✧", ja: "日本の神道と仏教 ✧" },
+    h1_Anime: { id: "Anime ✧", en: "Anime ✧", ja: "アニメ ✧" },
+    h1_Bahasa: { id: "Bahasa Jepang ✧", en: "Japanese Language ✧", ja: "日本語 ✧" },
+    h1_Budaya: { id: "Budaya Jepang ✧", en: "Japanese Culture ✧", ja: "日本文化 ✧" },
+    h1_Festival: { id: "Festival Jepang (Matsuri) ✧", en: "Japanese Festivals (Matsuri) ✧", ja: "日本の祭り（マツリ） ✧" },
+    h1_Guestbook: { id: "Buku Tamu Lumi-chan ✧", en: "Lumi-chan Guestbook ✧", ja: "Lumi-chan ゲストブック ✧" },
+    h1_Jpop: { id: "Musik J-Pop ✧", en: "J-Pop Music ✧", ja: "J-Pop音楽 ✧" },
+    h1_Kimono: { id: "Pakaian Tradisional Jepang ✧", en: "Traditional Japanese Clothing ✧", ja: "日本の伝統衣装 ✧" },
+    h1_Links: { id: "Link & Webring ✧", en: "Links & Webring ✧", ja: "リンクとウェブリング ✧" },
+    h1_Makanan: { id: "Masakan Jepang ✧", en: "Japanese Cuisine ✧", ja: "日本料理 ✧" },
+    h1_Manga: { id: "Manga ✧", en: "Manga ✧", ja: "マンガ ✧" },
+    h1_Sejarah: { id: "Sejarah Jepang ✧", en: "History of Japan ✧", ja: "日本史 ✧" },
+    h1_Seni: { id: "Seni Tradisional Jepang ✧", en: "Traditional Japanese Arts ✧", ja: "日本の伝統芸能 ✧" },
+    h1_Teknologi: { id: "Teknologi Jepang ✧", en: "Japanese Technology ✧", ja: "日本の技術 ✧" },
+    h1_UnderConstruction: { id: "Under Construction 🚧", en: "Under Construction 🚧", ja: "建設中 🚧" },
+  },
+};
+
+/* ---------- Bahasa tersimpan ---------- */
+function getSavedLang() {
+  return localStorage.getItem(I18N.storageKey) || I18N.defaultLang;
+}
+function currentLang() {
+  return localStorage.getItem(I18N.storageKey) || I18N.defaultLang;
+}
+
+/* Judul nav sesuai bahasa (dikunci ke judul asli di array `articles`) */
+function navLabel(title, lang) {
+  const map = {
+    Beranda: "nav_Beranda",
+    "Budaya Jepang": "nav_Budaya_Jepang",
+    Anime: "nav_Anime",
+    Manga: "nav_Manga",
+    "Musik J-Pop": "nav_Musik_JPop",
+    "Masakan Jepang": "nav_Masakan_Jepang",
+    "Pakaian Tradisional": "nav_Pakaian_Tradisional",
+    "Festival (Matsuri)": "nav_Festival",
+    "Seni Tradisional": "nav_Seni_Tradisional",
+    "Shinto dan Buddha": "nav_Shinto_Buddha",
+    "Bahasa Jepang": "nav_Bahasa_Jepang",
+    "Teknologi Jepang": "nav_Teknologi_Jepang",
+    "Sejarah Jepang": "nav_Sejarah_Jepang",
+    "Tentang Lumi-chan": "nav_Tentang_Lumi",
+    "Buku Tamu": "nav_Buku_Tamu",
+    "Link & Webring": "nav_Link_Webring",
+  };
+  const key = map[title];
+  if (key && I18N.t[key] && I18N.t[key][lang]) return I18N.t[key][lang];
+  return title;
+}
+
+/* ---------- Terapkan bahasa ke elemen data-i18n ---------- */
+function applyLanguage(lang) {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    const trans = I18N.t[key];
+    if (trans && trans[lang]) el.textContent = trans[lang];
+  });
+  // Navigasi dihasilkan ulang agar label aktif sesuai bahasa
+  renderNav();
+  // Tombol kembali ke atas (dibuat via JS)
+  const bt = document.getElementById("backToTop");
+  if (bt) bt.textContent = I18N.t.backToTop[lang] || I18N.t.backToTop.id;
+  // Placeholder pencarian
+  const input = document.getElementById("searchInput");
+  if (input) input.placeholder = I18N.t.search_Placeholder[lang] || I18N.t.search_Placeholder.id;
+}
+
+/* ---------- Ganti bahasa ---------- */
+function setLanguage(lang) {
+  if (!I18N.langs.includes(lang)) lang = I18N.defaultLang;
+  localStorage.setItem(I18N.storageKey, lang);
+  applyLanguage(lang);
+  updateLangSelector(lang);
+}
+
+/* ---------- Pemilih bahasa (dropdown) ---------- */
+function buildLangSelector() {
+  const container = document.querySelector(".lang-switcher-container");
+  if (!container) return;
+  container.innerHTML = "";
+  const label = document.createElement("span");
+  label.textContent = I18N.t.lbl_Language.id;
+  label.style.cssText = "font-family:'Comic Sans MS',cursive; font-size:0.8em; color:var(--text-subtle); margin-right:6px;";
+  container.appendChild(label);
+  const sel = document.createElement("select");
+  sel.id = "langSelect";
+  sel.style.cssText = [
+    "padding:4px 8px; font-family:'Comic Sans MS',cursive; font-weight:bold; font-size:0.85em;",
+    "border:3px outset var(--border-bevel-base); background:var(--bg-search); cursor:pointer;",
+    "border-radius:4px;",
+  ].join(" ");
+  I18N.langs.forEach((code) => {
+    const name = { id: "Indonesia", en: "English", ja: "日本語" }[code];
+    const opt = document.createElement("option");
+    opt.value = code;
+    opt.textContent = name;
+    if (code === getSavedLang()) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener("change", () => setLanguage(sel.value));
+  container.appendChild(sel);
+}
+
+function updateLangSelector(lang) {
+  const sel = document.getElementById("langSelect");
+  if (sel) sel.value = lang;
+}
+
+function initLanguage() {
+  buildLangSelector();
+  setLanguage(getSavedLang());
+}
+
 /* ---------- Theme switcher (localStorage) ---------- */
 function initTheme() {
   const saved = localStorage.getItem("lumichan_theme") || "pink";
@@ -505,6 +682,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initThemeSwitcher();
   initLastUpdated();
+  initLanguage();             // FITUR BARU: pemilih bahasa (id default, en, ja)
 });
 
 // Expose toggle untuk HTML inline
