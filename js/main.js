@@ -589,6 +589,9 @@ const I18N = {
     visi_1: { id: "Menyediakan arsip dokumenter budaya Jepang dalam bahasa Indonesia, bukan hiburan untuk masyarakat Indonesia.", en: "Providing a documentary archive of Japanese culture in Indonesian, not entertainment for the Indonesian public.", ja: "インドネシア語での日本文化のドキュメンタリーアーカイブを提供すること、インドネシア国民のための娯楽ではないこと。" },
     visi_2: { id: "Menghadirkan estetika web klasik tahun 90-an (GeoCities style) yang nostalgis dan misterius.", en: "Bringing nostalgic and mysterious classic 90s web aesthetics (GeoCities style).", ja: "ノスタルジックで神秘的な90年代クラシックウェブ美学（GeoCitiesスタイル）を提供すること。" },
     visi_3: { id: "Menjadi ruang dokumenter yang bebas dibuka secara offline tanpa koneksi internet.", en: "Becoming a documentary space that can be freely opened offline without an internet connection.", ja: "インターネット接続なしでオフラインで自由に開くことができるドキュメンタリースペースになること。" },
+    // --- Fitur dinamis ---
+    clock_label: { id: "WIB", en: "WIB", ja: "JST" },
+    random_fact_title: { id: "FAKTA JEPANG", en: "JAPAN FACT", ja: "日本の豆知識" },
     // --- Judul halaman (firstHeading) ---
     h1_Home: { id: "Selamat datang di Lumi-chan ✧", en: "Welcome to Lumi-chan ✧", ja: "Lumi-chanへようこそ ✧" },
     h1_404: { id: "404 — Halaman Tidak Ditemukan ✧", en: "404 — Page Not Found ✧", ja: "404 — ページが見つかりません ✧" },
@@ -871,6 +874,95 @@ function initLastUpdated() {
   const d = new Date();
   const str = d.toLocaleDateString("id-ID", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
   els.forEach(el => { el.textContent = str; });
+  // Tampilkan tanggal modifikasi file (jika server menyediakan)
+  const modEls = document.querySelectorAll(".last-modified");
+  if (modEls.length && document.lastModified) {
+    const md = new Date(document.lastModified);
+    if (!isNaN(md.getTime())) {
+      const mdStr = md.toLocaleDateString("id-ID", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      modEls.forEach(el => { el.textContent = mdStr; });
+    }
+  }
+}
+
+/* ---------- FITUR DINAMIS: Jam live (CRT style) ---------- */
+function initClock() {
+  const el = document.getElementById("liveClock");
+  if (!el) return;
+  const tick = () => {
+    const now = new Date();
+    const str = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    el.textContent = str;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+/* ---------- FITUR DINAMIS: Progress baca ---------- */
+function initReadingProgress() {
+  const bar = document.getElementById("readingProgress");
+  if (!bar) return;
+  const update = () => {
+    const winHeight = window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight - winHeight;
+    const scrolled = window.scrollY;
+    const pct = docHeight > 0 ? (scrolled / docHeight) * 100 : 0;
+    bar.style.width = pct + "%";
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+/* ---------- FITUR DINAMIS: Fakta Jepang acak ---------- */
+const JAPAN_FACTS = [
+  "Jepang terdiri dari lebih dari 6.800 pulau, tetapi 4 pulau utama (Hokkaido, Honshu, Shikoku, Kyushu) menempati 97% luas darat.",
+  "Mount Fuji adalah gunung berapi tertinggi Jepang dengan ketinggian 3.776 meter dan terakhir meletus pada 1707.",
+  "Kereta Shinkansen (peluru) Jepang pertama kali beroperasi pada 1964 tepat waktu Olimpiade Tokyo.",
+  "Toko Kongō Gumi di Jepang, didirikan tahun 578 M, adalah perusahaan keluarga tertua di dunia yang masih beroperasi.",
+  "Adat memakai sepatu dalam rumah dianggap kotor di Jepang; Genkan (area masuk) digunakan untuk sepatu.",
+  "Tepuk tangan di kuil Shinto (2 kali) dan membujuk (1 kali) adalah bagian dari ritual suci.",
+  "Bento adalah kotak makanan Jepang yang disusun artistik, sering berbentuk karakter atau hewan (kyaraben).",
+  "Onsen (air panas alami) di Jepang mematuhi aturan ketat: cuci tubuh sebelum masuk ke air panas.",
+  "Festival Gion Matsuri di Kyoto berlangsung selama seluruh bulan Juli dan berabad-abad usianya.",
+  "Vending machine di Jepang menjual segala hal: dari kopi hingga mie, mie instan, dan pakaian.",
+  "Hanabi (bunga api) Jepang adalah tradisi musim panas yang diawali sejak era Edo.",
+  "Kimono asli bisa memakan waktu berjam-jam untuk dipakai dan memerlukan asistensi dari orang lain.",
+  "Sushi asalnya adalah teknik pelawanan ikan dengan beras, bukan makanan siap saji modern.",
+  "Puncak Gunung Fuji hanya dapat diamati dengan jelas sekitar 80-100 hari setahun karena kabut.",
+  "Sumo adalah olahraga nasional Jepang yang berhubungan erat dengan ritual Shinto.",
+];
+function initRandomFact() {
+  const container = document.getElementById("randomFact");
+  if (!container) return;
+  const fact = JAPAN_FACTS[Math.floor(Math.random() * JAPAN_FACTS.length)];
+  container.innerHTML = `<strong data-i18n="random_fact_title">FAKTA JEPANG</strong>: ${fact}`;
+  container.style.display = "flex";
+}
+
+/* ---------- FITUR DINAMIS: Kontrol atmosfer CRT ---------- */
+function initAtmosphereControls() {
+  const btns = document.querySelectorAll(".atm-btn");
+  const body = document.body;
+  if (!btns.length) return;
+  const saved = localStorage.getItem("lumichan_atm") || "";
+  if (saved) body.classList.add("atm-" + saved);
+  btns.forEach(btn => {
+    if (btn.dataset.atm === saved) btn.classList.add("active");
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.atm;
+      if (mode === "reset") {
+        localStorage.removeItem("lumichan_atm");
+        body.className = body.className.replace(/\batm-\S+/g, "").trim();
+        btns.forEach(b => b.classList.remove("active"));
+        return;
+      }
+      body.classList.remove("atm-scanlines", "atm-grain", "atm-curvature");
+      body.classList.add("atm-" + mode);
+      localStorage.setItem("lumichan_atm", mode);
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
 }
 
 /* ---------- Inisialisasi saat DOM siap ---------- */
@@ -883,6 +975,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initSparkles();
   initGuestbook();
   initLastUpdated();
+  initClock();            // FITUR DINAMIS: jam live
+  initReadingProgress();  // FITUR DINAMIS: progress baca
+  initRandomFact();       // FITUR DINAMIS: fakta Jepang acak
+  initAtmosphereControls();// FITUR DINAMIS: kontrol atmosfer CRT
   initLanguage();             // FITUR BARU: pemilih bahasa (id default, en, ja)
 });
 

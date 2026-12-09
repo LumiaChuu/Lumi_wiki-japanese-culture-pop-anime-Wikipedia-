@@ -693,10 +693,79 @@ th { background: var(--bg-table-head); font-weight: bold; color: var(--text-subt
   #sparkle-canvas, #confetti-canvas { display: none !important; }
 }
 
+/* ---------- Fitur dinamis ---------- */
+/* Jam live (CRT style) */
+#liveClock {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: var(--text-heading);
+  letter-spacing: 1px;
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+/* Progress baca di atas wrapper */
+#readingProgress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0%;
+  height: 4px;
+  background: var(--bg-button);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* Kotak fakta acak */
+.random-fact {
+  border: 3px outset var(--border-bevel-base);
+  background: var(--bg-main);
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-family: var(--font-title);
+  font-size: 0.9em;
+  color: var(--text-heading);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.random-fact::before { content: '❧'; color: var(--bg-button); font-size: 1.2em; }
+
+/* Kontrol atmosfer CRT */
+.atmosphere-controls { display: flex; align-items: center; gap: 4px; }
+.atm-btn {
+  width: 24px; height: 24px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+  font-weight: bold;
+  color: var(--text-subtle);
+  background: var(--bg-search);
+  border: 3px outset var(--border-bevel-base);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+.atm-btn:hover { background: var(--bg-search-hover); }
+.atm-btn.active {
+  background: var(--bg-button);
+  color: var(--text-white);
+  border-style: inset;
+}
+.atm-btn:focus { outline: 3px solid #000; outline-offset: 2px; }
+
 /* Tablet dan layar besar */
 @media (min-width: 701px) {
   #wrapper { margin: 24px auto; }
   #backToTop { bottom: 24px; right: 24px; }
+}
+
+/* ---------- Efek atmosfer CRT (dikontrol JS) ---------- */
+body.atm-scanlines::before { opacity: 0.85; background-size: 100% 2px, 3px 100%; }
+body.atm-grain::after { opacity: 0.6; }
+body.atm-curvature {
+  filter: contrast(1.05) brightness(0.95);
+  background: radial-gradient(circle at center, rgba(20,20,20,0.9) 0%, rgba(10,10,10,1) 80%);
 }
 
 /* Print */

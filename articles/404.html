@@ -12,6 +12,7 @@
 <canvas id="sparkle-canvas"></canvas>
 <canvas id="confetti-canvas"></canvas>
 <div id="wrapper">
+  <div id="readingProgress"></div>
   <header id="header">
     <div id="p-logo"><a href="../index.html" id="logo">Lumi-chan</a></div>
     <div id="search">
@@ -22,15 +23,24 @@
       <div id="searchResults"></div>
     </div>
     <div id="tagline">Semua tentang Jepang dengan gaya lucu dan retro ✧</div>
+    <div id="liveClock" class="clock" data-i18n="clock_label"></div>
     <div style="margin-left:auto; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
       <a href="#" class="random-btn" id="randomBtn" data-i18n="btn_Random">✨ Artikel Acak</a>
       <a href="#" class="music-toggle" onclick="toggleMusic(this); return false;"><span class="dot"></span><span data-i18n="btn_Music">Musik</span></a>
       <span class="visitor-info"><span data-i18n="lbl_Visitor">Kunjungan:</span> <span class="visitor-count">000000</span></span>
       <div class="lang-switcher-container"></div>
+      <div class="atmosphere-controls" style="margin-left:8px; display:flex; align-items:center; gap:4px;">
+        <span style="font-size:0.7em; font-family:Courier New,monospace; color:var(--text-subtle);">CRT:</span>
+        <button class="atm-btn" data-atm="scanlines" title="Scanlines">&#x2551;</button>
+        <button class="atm-btn" data-atm="grain" title="Grain">&#x2591;</button>
+        <button class="atm-btn" data-atm="curvature" title="Curvature">&#x25D0;</button>
+        <button class="atm-btn" data-atm="reset" title="Reset">&#x27F2;</button>
+      </div>
     </div>
   </header>
 
-  <div id="content">
+    <div id="randomFact" class="random-fact" style="display:none;"></div>
+<div id="content">
     <nav id="mw-nav">
 <ul id="p-navigation"></ul>
     </nav>
