@@ -1,159 +1,71 @@
 /* ========================================
-   Lumi-chan — Perfected Retro Kawaii Web
-   Gaya web 90-an / GeoCities yang disempurnakan
-   Dukungan multi-tema (disimpan di localStorage)
+   Lumi-chan — Retro Misterius (Social Experiment)
+   Satu tema saja: arsip terminal gelap, scanlines, grain
    ======================================== */
 
 * { box-sizing: border-box; }
 
 html { font-size: 16px; }
 
-/* ---------- Variabel warna tema ---------- */
-/* Default: Pink Kawaii */
-:root,
-body.theme-pink {
-  --bg-main: #ffe6f2;
-  --bg-tile: #f8bbd0;
-  --bg-white: #ffffff;
-  --bg-nav: #ffe6f2;
-  --bg-infobox: #fff0f5;
-  --bg-infobox-head: #ffc0cb;
-  --bg-footer: #ffe6f2;
-  --bg-button: #ff69b4;
-  --bg-button-hover: #ff1493;
-  --bg-button-active: #da1a8a;
-  --bg-search: #dda0dd;
-  --bg-search-hover: #ee82ee;
-  --bg-music-off: #dda0dd;
-  --bg-music-on: #ff69b4;
-  --bg-table-head: #dda0dd;
-  --bg-link-hover: #ffff00;
-  --bg-selection: #ff69b4;
-  --text-main: #333333;
-  --text-heading: #8b008b;
-  --text-link: #cc0066;
-  --text-link-visited: #990066;
-  --text-link-active: #ff1493;
-  --text-subtle: #4b0082;
+/* ---------- Variabel warna tema tunggal (Retro Misterius) ---------- */
+:root {
+  --bg-main: #0a0a0a;
+  --bg-tile: #111111;
+  --bg-white: #141414;
+  --bg-nav: #0a0a0a;
+  --bg-infobox: #111111;
+  --bg-infobox-head: #1a1a1a;
+  --bg-footer: #0a0a0a;
+  --bg-button: #00ff41;
+  --bg-button-hover: #00cc33;
+  --bg-button-active: #009922;
+  --bg-search: #141414;
+  --bg-search-hover: #1a1a1a;
+  --bg-music-off: #141414;
+  --bg-music-on: #00ff41;
+  --bg-table-head: #141414;
+  --bg-link-hover: #1a1a1a;
+  --bg-selection: #00ff41;
+  --text-main: #e0e0e0;
+  --text-heading: #00ff41;
+  --text-link: #00ff41;
+  --text-link-visited: #008822;
+  --text-link-active: #00cc33;
+  --text-subtle: #666666;
   --text-white: #ffffff;
-  --border-bevel-light: #fff;
-  --border-bevel-dark: #808080;
-  --border-bevel-base: #ffc0cb;
-  --scrollbar-track: #ffe6f2;
-  --scrollbar-thumb: #ff69b4;
-  --scrollbar-button: #dda0dd;
-  --font-title: "Comic Sans MS", "Chalkboard SE", "Marker Felt", "URW Chancery", cursive;
-  --font-body: "Tahoma", "MS Sans Serif", "Geneva", "Arial", sans-serif;
-  --shadow: 8px 8px 0 #ff69b4;
-  --sparkle: #ff69b4;
+  --border-bevel-light: #333333;
+  --border-bevel-dark: #000000;
+  --border-bevel-base: #333333;
+  --scrollbar-track: #0a0a0a;
+  --scrollbar-thumb: #00ff41;
+  --scrollbar-button: #141414;
+  --font-title: "Courier New", Courier, "MS Sans Serif", monospace;
+  --font-body: "Courier New", Courier, monospace;
+  --shadow: 6px 6px 0 #000000;
+  --sparkle: #00ff41;
 }
 
-/* Tema: Blue Ocean */
-body.theme-blue {
-  --bg-main: #e0f7fa;
-  --bg-tile: #4dd0e1;
-  --bg-white: #ffffff;
-  --bg-nav: #e0f7fa;
-  --bg-infobox: #e0f7fa;
-  --bg-infobox-head: #80deea;
-  --bg-footer: #e0f7fa;
-  --bg-button: #00bcd4;
-  --bg-button-hover: #00acc1;
-  --bg-button-active: #00838f;
-  --bg-search: #80deea;
-  --bg-search-hover: #4dd0e1;
-  --bg-music-off: #80deea;
-  --bg-music-on: #00bcd4;
-  --bg-table-head: #80deea;
-  --bg-link-hover: #e0f7fa;
-  --bg-selection: #00bcd4;
-  --text-main: #003c4d;
-  --text-heading: #006064;
-  --text-link: #00838f;
-  --text-link-visited: #005f6b;
-  --text-link-active: #00acc1;
-  --text-subtle: #004d5a;
-  --text-white: #ffffff;
-  --border-bevel-base: #80deea;
-  --scrollbar-track: #e0f7fa;
-  --scrollbar-thumb: #00bcd4;
-  --scrollbar-button: #80deea;
-  --font-title: "Comic Sans MS", "Chalkboard SE", cursive;
-  --font-body: "Tahoma", "MS Sans Serif", "Geneva", "Arial", sans-serif;
-  --shadow: 8px 8px 0 #00bcd4;
-  --sparkle: #00bcd4;
+/* ---------- Efek layar CRT retro ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.03), rgba(0, 0, 255, 0.04));
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0.55;
 }
-
-/* Tema: Green Tea */
-body.theme-green {
-  --bg-main: #e8f5e9;
-  --bg-tile: #a5d6a7;
-  --bg-white: #ffffff;
-  --bg-nav: #e8f5e9;
-  --bg-infobox: #e8f5e9;
-  --bg-infobox-head: #c8e6c9;
-  --bg-footer: #e8f5e9;
-  --bg-button: #4caf50;
-  --bg-button-hover: #43a047;
-  --bg-button-active: #2e7d32;
-  --bg-search: #c8e6c9;
-  --bg-search-hover: #a5d6a7;
-  --bg-music-off: #c8e6c9;
-  --bg-music-on: #4caf50;
-  --bg-table-head: #c8e6c9;
-  --bg-link-hover: #e8f5e9;
-  --bg-selection: #4caf50;
-  --text-main: #1b5e20;
-  --text-heading: #2e7d32;
-  --text-link: #2e7d32;
-  --text-link-visited: #1b5e20;
-  --text-link-active: #43a047;
-  --text-subtle: #33691e;
-  --text-white: #ffffff;
-  --border-bevel-base: #c8e6c9;
-  --scrollbar-track: #e8f5e9;
-  --scrollbar-thumb: #4caf50;
-  --scrollbar-button: #c8e6c9;
-  --font-title: "Comic Sans MS", "Chalkboard SE", cursive;
-  --font-body: "Tahoma", "MS Sans Serif", "Geneva", "Arial", sans-serif;
-  --shadow: 8px 8px 0 #4caf50;
-  --sparkle: #4caf50;
-}
-
-/* Tema: Purple Night */
-body.theme-purple {
-  --bg-main: #f3e5f5;
-  --bg-tile: #ce93d8;
-  --bg-white: #ffffff;
-  --bg-nav: #f3e5f5;
-  --bg-infobox: #f3e5f5;
-  --bg-infobox-head: #e1bee7;
-  --bg-footer: #f3e5f5;
-  --bg-button: #ab47bc;
-  --bg-button-hover: #9b30b4;
-  --bg-button-active: #7b1fa2;
-  --bg-search: #e1bee7;
-  --bg-search-hover: #ce93d8;
-  --bg-music-off: #e1bee7;
-  --bg-music-on: #ab47bc;
-  --bg-table-head: #e1bee7;
-  --bg-link-hover: #f3e5f5;
-  --bg-selection: #ab47bc;
-  --text-main: #4a148c;
-  --text-heading: #6a1b9a;
-  --text-link: #7b1fa2;
-  --text-link-visited: #4a148c;
-  --text-link-active: #9b30b4;
-  --text-subtle: #6a1b9a;
-  --text-white: #ffffff;
-  --border-bevel-base: #e1bee7;
-  --scrollbar-track: #f3e5f5;
-  --scrollbar-thumb: #ab47bc;
-  --scrollbar-button: #e1bee7;
-  --font-title: "Comic Sans MS", "Chalkboard SE", cursive;
-  --font-body: "Tahoma", "MS Sans Serif", "Geneva", "Arial", sans-serif;
-  --shadow: 8px 8px 0 #ab47bc;
-  --sparkle: #ab47bc;
+body::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0.35;
 }
 
 /* ---------- Base ---------- */
@@ -543,33 +455,6 @@ th { background: var(--bg-table-head); font-weight: bold; color: var(--text-subt
   margin-left: 12px;
   letter-spacing: 1px;
 }
-
-.theme-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  background: var(--bg-search);
-  border: 3px outset var(--bg-search);
-  color: var(--text-subtle);
-  font-family: var(--font-title);
-  font-weight: bold;
-  font-size: 0.8em;
-  cursor: pointer;
-  text-decoration: none;
-}
-.theme-switcher:hover { background: var(--bg-search-hover); }
-.theme-chip {
-  width: 14px; height: 14px;
-  border-radius: 50%;
-  border: 1px solid #000;
-  display: inline-block;
-  cursor: pointer;
-}
-.theme-chip.pink { background: #ff69b4; }
-.theme-chip.blue { background: #00bcd4; }
-.theme-chip.green { background: #4caf50; }
-.theme-chip.purple { background: #ab47bc; }
 
 #confetti-canvas {
   position: fixed;

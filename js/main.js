@@ -570,35 +570,6 @@ function initLanguage() {
   setLanguage(getSavedLang());
 }
 
-/* ---------- Theme switcher (localStorage) ---------- */
-function initTheme() {
-  const saved = localStorage.getItem("lumichan_theme") || "pink";
-  document.body.className = `theme-${saved}`;
-  updateThemeChips(saved);
-}
-
-function setTheme(theme) {
-  document.body.className = `theme-${theme}`;
-  localStorage.setItem("lumichan_theme", theme);
-  updateThemeChips(theme);
-}
-
-function updateThemeChips(active) {
-  document.querySelectorAll(".theme-chip").forEach(chip => {
-    chip.style.border = (chip.classList.contains(active)) ? "3px solid #000" : "1px solid #000";
-  });
-}
-
-function initThemeSwitcher() {
-  const container = document.querySelector(".theme-switcher-container");
-  if (!container) return;
-  container.addEventListener("click", e => {
-    if (e.target.classList.contains("theme-chip")) {
-      setTheme(e.target.dataset.theme);
-    }
-  });
-}
-
 /* ---------- Confetti ---------- */
 function fireConfetti() {
   let canvas = document.getElementById("confetti-canvas");
@@ -679,8 +650,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initKeyboardShortcuts();// FITUR BARU: pintasan keyboard
   initSparkles();
   initGuestbook();
-  initTheme();
-  initThemeSwitcher();
   initLastUpdated();
   initLanguage();             // FITUR BARU: pemilih bahasa (id default, en, ja)
 });
