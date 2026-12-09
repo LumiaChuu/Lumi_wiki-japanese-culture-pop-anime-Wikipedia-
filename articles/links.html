@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Link &amp; Webring Lumi-chan — koleksi situs teman dan webring retro.">
+<link rel="icon" href="../data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ffe6f2'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' font-family='Comic Sans MS, cursive' fill='%23ff69b4'%3E%E2%9C%A7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style-retro.css">
+<title>Link &amp; Webring — Lumi-chan</title>
+</head>
+<body>
+<canvas id="sparkle-canvas"></canvas>
+<div id="wrapper">
+  <header id="header">
+    <div id="p-logo"><a href="../index.html" id="logo">Lumi-chan</a></div>
+    <div id="search">
+      <form action="#" id="searchform">
+        <input type="text" id="searchInput" placeholder="Cari artikel...">
+        <button type="submit" id="searchButton">Cari</button>
+      </form>
+      <div id="searchResults"></div>
+    </div>
+    <div id="tagline">Semua tentang Jepang dengan gaya lucu dan retro ✧</div>
+    <div style="margin-left:auto; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+      <a href="#" class="random-btn" id="randomBtn">✨ Artikel Acak</a>
+      <a href="#" class="music-toggle" onclick="toggleMusic(this); return false;"><span class="dot"></span> Musik</a>
+      <span class="visitor-info">Kunjungan: <span class="visitor-count">000000</span></span>
+    </div>
+  </header>
+
+  <div id="content">
+    <nav id="mw-nav">
+      <ul id="p-navigation">
+        <li><a href="../index.html">Beranda</a></li>
+        <li><a href="budaya_jepang.html">Budaya Jepang</a></li>
+        <li><a href="anime.html">Anime</a></li>
+        <li><a href="manga.html">Manga</a></li>
+        <li><a href="jpop.html">Musik J-Pop</a></li>
+        <li><a href="makanan.html">Masakan Jepang</a></li>
+        <li><a href="kimono.html">Pakaian Tradisional</a></li>
+        <li><a href="festival.html">Festival (Matsuri)</a></li>
+        <li><a href="seni.html">Seni Tradisional</a></li>
+        <li><a href="agama.html">Shinto dan Buddha</a></li>
+        <li><a href="bahasa.html">Bahasa Jepang</a></li>
+        <li><a href="teknologi.html">Teknologi Jepang</a></li>
+        <li><a href="sejarah.html">Sejarah Jepang</a></li>
+        <li><a href="about.html">Tentang Lumi-chan</a></li>
+        <li><a href="guestbook.html">Buku Tamu</a></li>
+        <li><a href="links.html" class="active">Link &amp; Webring</a></li>
+      </ul>
+    </nav>
+
+    <main id="mw-content">
+      <h1 class="firstHeading">Link &amp; Webring ✧</h1>
+      <div class="mw-parser-output">
+        <p>
+          Selamat datang di sudut link Lumi-chan! Ini adalah koleksi situs teman dan webring retro yang menyenangkan. Jika Anda punya situs yang berhubungan dengan Jepang atau estetika 90-an, mari saling tautan ya~
+        </p>
+
+        <div class="link-ring">
+          <h2>Webring Lumi-chan 💖</h2>
+          <p style="text-align:center; font-size:0.9em; color:#4b0082;">
+            Klik tombol berikut untuk melanjutkan perjalanan webring~
+          </p>
+          <div style="text-align:center; margin:12px 0;">
+            <a href="#" class="badge" style="display:inline-block; margin:6px;">
+              <img src="https://placehold.co/88x31/ff69b4/fff?text=Lumi-chan" alt="Lumi-chan Webring" width="88" height="31">
+            </a>
+            <a href="#" class="badge" style="display:inline-block; margin:6px;">
+              <img src="https://placehold.co/88x31/dda0dd/4b0082?text=Next" alt="Next" width="88" height="31">
+            </a>
+            <a href="#" class="badge" style="display:inline-block; margin:6px;">
+              <img src="https://placehold.co/88x31/ffb6c1/8b008b?text=Random" alt="Random" width="88" height="31">
+            </a>
+          </div>
+        </div>
+
+        <div class="link-ring">
+          <h2>Situs Teman &amp; Referensi</h2>
+          <div class="link-list">
+            <div class="link-card">
+              <a href="https://www.wikipedia.org/" target="_blank">Wikipedia</a>
+              <div style="font-size:0.8em; color:#4b0082;">Ensiklopedia bebas</div>
+            </div>
+            <div class="link-card">
+              <a href="https://www.japan-guide.com/" target="_blank">Japan Guide</a>
+              <div style="font-size:0.8em; color:#4b0082;">Panduan perjalanan Jepang</div>
+            </div>
+            <div class="link-card">
+              <a href="https://www.nhk.or.jp/" target="_blank">NHK World Japan</a>
+              <div style="font-size:0.8em; color:#4b0082;">Berita dan budaya Jepang</div>
+            </div>
+            <div class="link-card">
+              <a href="https://myanimelist.net/" target="_blank">MyAnimeList</a>
+              <div style="font-size:0.8em; color:#4b0082;">Database anime &amp; manga</div>
+            </div>
+            <div class="link-card">
+              <a href="https://www.tanoshii.jp/" target="_blank">Tanoshii</a>
+              <div style="font-size:0.8em; color:#4b0082;">Belajar bahasa Jepang</div>
+            </div>
+            <div class="link-card">
+              <a href="https://web.archive.org/" target="_blank">Internet Archive</a>
+              <div style="font-size:0.8em; color:#4b0082;">Wayback Machine / web lama</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge-ring" style="text-align:center; margin-top:20px;">
+          <a href="#" class="badge">
+            <img src="https://placehold.co/88x31/ff69b4/fff?text=Best+Viewed+Netscape" alt="Best Viewed Netscape" width="88" height="31">
+          </a>
+          <a href="#" class="badge">
+            <img src="https://placehold.co/88x31/dda0dd/4b0082?text=Under+Construction" alt="Under Construction" width="88" height="31">
+          </a>
+          <a href="#" class="badge">
+            <img src="https://placehold.co/88x31/ffe6f2/ff69b4?text=HTML+4.01" alt="HTML 4.01" width="88" height="31">
+          </a>
+        </div>
+
+        <p style="font-size:0.8em; color:#4b0082; font-family:'Comic Sans MS',cursive; text-align:center; margin-top:2em;">
+          Dibangun dengan ❤️ oleh Lumi-chan &bull; 09 Desember 2026
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <footer id="footer">
+    <p>Lumi-chan — Kawaii Jepang Corner. <span class="hit-counter">Pengunjung: <span class="visitor-count">000000</span></span> <br>
+    <a href="../index.html">Kembali ke Beranda</a></p>
+  </footer>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

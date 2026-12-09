@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Masakan Jepang — Lumi-chan. Washoku, sushi, ramen, dan kuliner Jepang, gaya retro 90-an.">
+<link rel="icon" href="../data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ffe6f2'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' font-family='Comic Sans MS, cursive' fill='%23ff69b4'%3E%E2%9C%A7%3C/text%3E%3C/svg%3E">
 <title>Masakan Jepang — Lumi-chan</title>
 <link rel="stylesheet" href="../css/style-retro.css">
 </head>
 <body>
+<canvas id="sparkle-canvas"></canvas>
 <div id="wrapper">
   <div id="header">
     <div id="p-logo"><a href="../index.html" id="logo">Lumi-chan</a></div>
@@ -18,6 +21,11 @@
       <div id="searchResults"></div>
     </div>
     <div id="tagline">Semua tentang Jepang dengan gaya lucu dan retro ✧</div>
+    <div style="margin-left:auto; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+      <a href="#" class="random-btn" id="randomBtn">✨ Artikel Acak</a>
+      <a href="#" class="music-toggle" onclick="toggleMusic(this); return false;"><span class="dot"></span> Musik</a>
+      <span class="visitor-info">Kunjungan: <span class="visitor-count">000000</span></span>
+    </div>
   </div>
 
   <div id="content">
@@ -93,10 +101,13 @@
     </div>
   </div>
 
-  <div id="footer">
-    <p>Lumi-chan — Kawaii Jepang Corner. <span class="hit-counter">Pengunjung: 004821</span> <br>
-    <a href="mailto:lumi@example.com">Hubungi Lumi-chan</a> &bull; <a href="#">Buku Tamu</a> &bull; <a href="#">Webring</a></p>
-  </div>
+  <footer id="footer">
+    <p>Lumi-chan — Kawaii Jepang Corner. <span class="hit-counter">Pengunjung: <span class="visitor-count">000000</span></span> <br>
+    <a href="../index.html">Beranda</a> &bull;
+    <a href="guestbook.html">Buku Tamu</a> &bull;
+    <a href="links.html">Webring &amp; Link</a> &bull;
+    <a href="under-construction.html">Under Construction</a></p>
+  </footer>
 </div>
 <script src="../js/main.js"></script>
 </body>
