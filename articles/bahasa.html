@@ -10,6 +10,7 @@
 </head>
 <body>
 <canvas id="sparkle-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
 <div id="wrapper">
   <div id="header">
     <div id="p-logo"><a href="../index.html" id="logo">Lumi-chan</a></div>
@@ -25,26 +26,19 @@
       <a href="#" class="random-btn" id="randomBtn">✨ Artikel Acak</a>
       <a href="#" class="music-toggle" onclick="toggleMusic(this); return false;"><span class="dot"></span> Musik</a>
       <span class="visitor-info">Kunjungan: <span class="visitor-count">000000</span></span>
+      <div class="theme-switcher-container">
+        <span style="font-family:'Comic Sans MS',cursive; font-size:0.8em; color:var(--text-subtle); margin-right:4px;">Tema:</span>
+        <span class="theme-chip pink" data-theme="pink" title="Pink Kawaii"></span>
+        <span class="theme-chip blue" data-theme="blue" title="Blue Ocean"></span>
+        <span class="theme-chip green" data-theme="green" title="Green Tea"></span>
+        <span class="theme-chip purple" data-theme="purple" title="Purple Night"></span>
+      </div>
     </div>
   </div>
 
   <div id="content">
     <div id="mw-nav">
-      <ul id="p-navigation">
-        <li><a href="../index.html">Beranda</a></li>
-        <li><a href="budaya_jepang.html">Budaya Jepang</a></li>
-        <li><a href="anime.html">Anime</a></li>
-        <li><a href="manga.html">Manga</a></li>
-        <li><a href="jpop.html">Musik J-Pop</a></li>
-        <li><a href="makanan.html">Masakan Jepang</a></li>
-        <li><a href="kimono.html">Pakaian Tradisional</a></li>
-        <li><a href="festival.html">Festival (Matsuri)</a></li>
-        <li><a href="seni.html">Seni Tradisional</a></li>
-        <li><a href="agama.html">Shinto dan Buddha</a></li>
-        <li><a href="bahasa.html" class="active">Bahasa Jepang</a></li>
-        <li><a href="teknologi.html">Teknologi Jepang</a></li>
-        <li><a href="sejarah.html">Sejarah Jepang</a></li>
-      </ul>
+<ul id="p-navigation"></ul>
     </div>
 
     <div id="mw-content">

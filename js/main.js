@@ -57,7 +57,11 @@ if (form) {
     if (!form.contains(e.target)) results.style.display = "none";
   });
   form.addEventListener("submit", (e) => {
-    if (!input.value.trim()) e.preventDefault();
+    e.preventDefault();
+    if (!input.value.trim()) return;
+    const q = input.value.trim().toLowerCase();
+    const matches = articles.filter((a) => a.title.toLowerCase().includes(q));
+    if (matches.length) window.location.href = navUrl(matches[0].url);
   });
 }
 
@@ -168,7 +172,46 @@ function initRandomBtn() {
   if (!btn) return;
   btn.addEventListener("click", () => {
     const target = articles[Math.floor(Math.random() * articles.length)];
-    window.location.href = target.url;
+    window.location.href = navUrl(target.url);
+  });
+}
+
+/* ---------- Penyelesai URL untuk navigasi ---------- */
+/* Artikel ada di folder root (index) dan di folder articles/, maka
+   href perlu disesuaikan agar tidak keluar dari folder yang salah. */
+function isArticlePage() {
+  return window.location.pathname.split("/").includes("articles");
+}
+function navUrl(url) {
+  if (!isArticlePage()) return url;
+  if (url === "index.html") return "../index.html";
+  if (url.startsWith("articles/")) return url.slice("articles/".length);
+  return url;
+}
+
+/* ---------- Navigasi sinkron dari daftar artikel ---------- */
+/* Satu sumber kebenaran: array `articles`. Semua halaman mendapat
+   menu yang sama dan tautan aktif ditetapkan otomatis. */
+function renderNav() {
+  const lists = document.querySelectorAll("#p-navigation");
+  if (!lists.length) return;
+  const current = window.location.pathname.split("/").pop() || "index.html";
+  lists.forEach((ul) => {
+    ul.innerHTML = "";
+    articles.forEach((article) => {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = navUrl(article.url);
+      link.textContent = article.title;
+      if (article.url.split("/").pop() === current) {
+        link.classList.add("active");
+        link.style.background = "var(--bg-infobox-head)";
+        link.style.fontWeight = "bold";
+        link.style.color = "var(--text-heading)";
+      }
+      li.appendChild(link);
+      ul.appendChild(li);
+    });
   });
 }
 
@@ -305,14 +348,165 @@ function escapeHtml(text) {
   return d.innerHTML;
 }
 
+/* ---------- FITUR BARU: Tombol kembali ke atas ---------- */
+function initBackToTop() {
+  const btn = document.createElement("button");
+  btn.id = "backToTop";
+  btn.textContent = "↑ Kembali ke Atas";
+  btn.setAttribute("aria-label", "Kembali ke atas halaman");
+  btn.style.cssText = [
+    "position:fixed; bottom:24px; right:24px; z-index:500;",
+    "display:none; padding:10px 16px; font-family:'Comic Sans MS',cursive;",
+    "font-weight:bold; font-size:0.9em;",
+    "background:var(--bg-button); color:var(--text-white);",
+    "border:3px outset var(--border-bevel-base); border-radius:8px;",
+    "cursor:pointer; box-shadow:4px 4px 0 var(--text-heading);",
+  ].join(" ");
+  document.body.appendChild(btn);
+  const show = () => {
+    btn.style.display = window.scrollY > 300 ? "block" : "none";
+  };
+  window.addEventListener("scroll", show, { passive: true });
+  show();
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+/* ---------- FITUR BARU: Pintasan keyboard ---------- */
+/* Alt+H Beranda · Alt~S fokus pencarian · Alt~R artikel acak */
+function initKeyboardShortcuts() {
+  document.addEventListener("keydown", (e) => {
+    if (!(e.altKey || e.ctrlKey || e.metaKey)) return;
+    if (e.key === "h" || e.key === "H") {
+      e.preventDefault();
+      window.location.href = navUrl("index.html");
+    } else if (e.key === "s" || e.key === "S") {
+      e.preventDefault();
+      const el = document.getElementById("searchInput");
+      if (el) { el.focus(); el.select(); }
+    } else if (e.key === "r" || e.key === "R") {
+      e.preventDefault();
+      const target = articles[Math.floor(Math.random() * articles.length)];
+      window.location.href = navUrl(target.url);
+    }
+  });
+}
+
+/* ---------- Theme switcher (localStorage) ---------- */
+function initTheme() {
+  const saved = localStorage.getItem("lumichan_theme") || "pink";
+  document.body.className = `theme-${saved}`;
+  updateThemeChips(saved);
+}
+
+function setTheme(theme) {
+  document.body.className = `theme-${theme}`;
+  localStorage.setItem("lumichan_theme", theme);
+  updateThemeChips(theme);
+}
+
+function updateThemeChips(active) {
+  document.querySelectorAll(".theme-chip").forEach(chip => {
+    chip.style.border = (chip.classList.contains(active)) ? "3px solid #000" : "1px solid #000";
+  });
+}
+
+function initThemeSwitcher() {
+  const container = document.querySelector(".theme-switcher-container");
+  if (!container) return;
+  container.addEventListener("click", e => {
+    if (e.target.classList.contains("theme-chip")) {
+      setTheme(e.target.dataset.theme);
+    }
+  });
+}
+
+/* ---------- Confetti ---------- */
+function fireConfetti() {
+  let canvas = document.getElementById("confetti-canvas");
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.id = "confetti-canvas";
+    document.body.appendChild(canvas);
+  }
+  const ctx = canvas.getContext("2d");
+  let width, height;
+  const particles = [];
+  const colors = ["#ff69b4", "#ffb6c1", "#dda0dd", "#fff0f5", "#ffff00", "#ff1493", "#00bcd4", "#4caf50", "#ab47bc"];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  class Piece {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height - height;
+      this.vx = (Math.random() - 0.5) * 4;
+      this.vy = Math.random() * 6 + 2;
+      this.size = 4 + Math.random() * 6;
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+      this.angle = Math.random() * Math.PI * 2;
+      this.spin = (Math.random() - 0.5) * 0.2;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.angle += this.spin;
+    }
+    draw() {
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.angle);
+      ctx.fillStyle = this.color;
+      ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+      ctx.restore();
+    }
+  }
+
+  for (let i = 0; i < 120; i++) particles.push(new Piece());
+
+  function loop() {
+    ctx.clearRect(0, 0, width, height);
+    let alive = 0;
+    for (const p of particles) {
+      p.update();
+      if (p.y < height + 20) {
+        p.draw();
+        alive++;
+      }
+    }
+    if (alive > 0) requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+/* ---------- Tanggal pembaruan otomatis ---------- */
+function initLastUpdated() {
+  const els = document.querySelectorAll(".last-updated");
+  const d = new Date();
+  const str = d.toLocaleDateString("id-ID", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  els.forEach(el => { el.textContent = str; });
+}
+
 /* ---------- Inisialisasi saat DOM siap ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   initVisitorCounter();
+  renderNav();            // navigasi sinkron dari daftar artikel
   initRandomBtn();
-  highlightActiveNav();
+  initBackToTop();        // FITUR BARU: tombol kembali ke atas
+  initKeyboardShortcuts();// FITUR BARU: pintasan keyboard
   initSparkles();
   initGuestbook();
+  initTheme();
+  initThemeSwitcher();
+  initLastUpdated();
 });
 
 // Expose toggle untuk HTML inline
 window.toggleMusic = toggleMusic;
+window.fireConfetti = fireConfetti;
