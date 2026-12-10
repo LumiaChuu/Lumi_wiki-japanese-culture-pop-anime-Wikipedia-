@@ -965,10 +965,38 @@ function initAtmosphereControls() {
   });
 }
 
+/* ---------- Webring 90-an: Sebelnya / Acak / Selanjutnya ---------- */
+function initWebring() {
+  const prevBtn = document.getElementById("webringPrev");
+  const nextBtn = document.getElementById("webringNext");
+  const randBtn = document.getElementById("webringRandom");
+  if (!prevBtn && !nextBtn && !randBtn) return;
+  const current = window.location.pathname.split("/").pop() || "index.html";
+  const idx = articles.findIndex((a) => a.url.split("/").pop() === current);
+  function go(offset) {
+    if (idx === -1) return;
+    const target = articles[(idx + offset + articles.length) % articles.length];
+    window.location.href = navUrl(target.url);
+  }
+  if (prevBtn) prevBtn.addEventListener("click", (e) => { e.preventDefault(); go(-1); });
+  if (nextBtn) nextBtn.addEventListener("click", (e) => { e.preventDefault(); go(1); });
+  if (randBtn) {
+    randBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      let target;
+      do {
+        target = articles[Math.floor(Math.random() * articles.length)];
+      } while (articles.length > 1 && target.url.split("/").pop() === current);
+      window.location.href = navUrl(target.url);
+    });
+  }
+}
+
 /* ---------- Inisialisasi saat DOM siap ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   initVisitorCounter();
   renderNav();            // navigasi sinkron dari daftar artikel
+  initWebring();          // webring 90-an: Sebelnya / Acak / Selanjutnya
   initRandomBtn();
   initBackToTop();        // FITUR BARU: tombol kembali ke atas
   initKeyboardShortcuts();// FITUR BARU: pintasan keyboard

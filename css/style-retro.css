@@ -768,6 +768,110 @@ body.atm-curvature {
   background: radial-gradient(circle at center, rgba(20,20,20,0.9) 0%, rgba(10,10,10,1) 80%);
 }
 
+/* ================================================================
+   RETRO 90s ENHANCEMENTS (GeoCities / Windows 95 vibes)
+   ================================================================ */
+
+/* Teks berjalan (marquee) — ala situs tahun 90-an */
+.marquee {
+  display: inline-block;
+  animation: marquee 18s linear infinite;
+}
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Border "Under Construction" yang menari-nari */
+@keyframes dance-border {
+  0%   { border-style: dashed; border-color: var(--bg-button); }
+  25%  { border-style: dotted; border-color: #ff00ff; }
+  50%  { border-style: dashed; border-color: #00ffff; }
+  75%  { border-style: dotted; border-color: #ffff00; }
+  100% { border-style: dashed; border-color: var(--bg-button); }
+}
+.under-construction,
+.under-construction-box {
+  animation: dance-border 1.2s infinite alternate;
+}
+
+/* Tombol bevel klasik Windows 95 */
+.btn-95 {
+  display: inline-block;
+  padding: 5px 16px;
+  font-family: var(--font-title);
+  font-weight: bold;
+  font-size: 0.85em;
+  color: #000;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-95:hover { border-color: #808080 #fff #fff #808080; background: #e0e0e0; }
+.btn-95:active {
+  border-color: #808080 #fff #fff #808080;
+  background: #a8a8a8;
+  position: relative; top: 1px; left: 1px;
+}
+
+/* Strip webring 90-an di footer */
+.webring {
+  border: 4px outset var(--border-bevel-base);
+  background: var(--bg-main);
+  padding: 10px 14px;
+  margin: 24px 0 10px;
+  text-align: center;
+  font-family: var(--font-title);
+}
+.webring-title {
+  color: var(--text-subtle);
+  font-size: 0.8em;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.webring-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.webring-strip .sep {
+  color: var(--text-subtle);
+  font-weight: bold;
+  font-family: var(--font-title);
+  user-select: none;
+}
+
+/* Konten artikel dalam jendela bevel */
+#mw-content {
+  border: 3px outset var(--border-bevel-base);
+  padding: 14px;
+  background: var(--bg-white);
+}
+
+/* Tabel dengan caption ala Wikipedia kuno */
+table { border: 4px outset var(--border-bevel-base); }
+caption {
+  caption-side: top;
+  text-align: left;
+  font-family: var(--font-title);
+  font-weight: bold;
+  color: var(--text-heading);
+  margin-bottom: 6px;
+}
+
+/* Tombol scrollbar klasik */
+::-webkit-scrollbar-button:single-button {
+  background: var(--scrollbar-thumb);
+  border: 1px solid #000;
+}
+
+/* Guestbook: tombol kirim pakai gaya bevel */
+.gb-form button.btn-95 { background: #c0c0c0; color: #000; border-color: #fff #808080 #808080 #fff; }
+
 /* Print */
 @media print {
   #sparkle-canvas, #confetti-canvas, #search, .random-btn, .music-toggle, .theme-switcher, #langSelect, #footer { display: none !important; }
