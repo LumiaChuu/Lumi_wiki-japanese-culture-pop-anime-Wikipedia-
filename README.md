@@ -46,6 +46,7 @@ Opening `index.html` directly also works for basic browsing, but a local server 
 
 - Keep the site deployable as static files unless a concrete requirement justifies a build system or backend.
 - Preserve the existing retro visual identity while maintaining keyboard accessibility and reduced-motion support.
+- Follow [Pedoman Editorial](EDITORIAL_GUIDELINES.md) for structure, reliable references, accuracy, and metadata.
 - Cite reliable sources for factual claims, especially historical and sensitive topics.
 - Check internal links and test both the homepage and at least one nested article page after changes.
 
@@ -55,6 +56,7 @@ A GitHub Actions workflow runs `node --check js/main.js` and `python scripts/val
 
 ```bash
 python scripts/validate_site.py
+python scripts/audit_articles.py
 ```
 
 ## Deployment
