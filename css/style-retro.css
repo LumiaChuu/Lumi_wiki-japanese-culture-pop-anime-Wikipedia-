@@ -879,3 +879,179 @@ caption {
   body { background: #fff; color: #000; }
   a { text-decoration: none; color: #000; }
 }
+
+/* ================================================================
+   LUMI-CHAN UPGRADE — accessibility, article tools, bookmarks
+   ================================================================ */
+
+/* Keep the search dropdown visible when JS has populated it. */
+#searchResults:not([hidden]) { display: block; }
+#searchResults[hidden] { display: none !important; }
+#searchResults .search-empty {
+  padding: 10px 12px;
+  color: var(--text-main);
+  font-size: 0.9em;
+}
+#searchInput[aria-expanded="true"] {
+  outline: 2px solid var(--text-heading);
+  outline-offset: 1px;
+}
+
+/* Clear keyboard focus without changing the retro palette. */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--text-heading);
+  outline-offset: 3px;
+}
+
+/* Article actions and generated table of contents. */
+.lumi-article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.lumi-bookmark-button,
+.lumi-collection-button,
+.lumi-bookmark-close,
+.lumi-bookmark-remove {
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 3px outset var(--border-bevel-base);
+  background: var(--bg-button);
+  color: #071407;
+  font: 700 0.9em var(--font-title);
+  cursor: pointer;
+}
+.lumi-bookmark-button.is-saved {
+  border-style: inset;
+  background: var(--bg-infobox-head);
+  color: var(--text-heading);
+}
+.lumi-collection-button {
+  background: var(--bg-search);
+  color: var(--text-main);
+}
+.lumi-toc {
+  border: 3px outset var(--border-bevel-base);
+  background: var(--bg-main);
+  padding: 12px 16px;
+  margin: 12px 0 22px;
+  max-width: 620px;
+}
+.lumi-toc > h2 {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-heading);
+  font-size: 1.05em;
+}
+.lumi-toc ol {
+  margin: 0;
+  padding-left: 24px;
+  columns: 2;
+  column-gap: 28px;
+}
+.lumi-toc li {
+  break-inside: avoid;
+  margin: 4px 0;
+}
+.lumi-toc a[aria-current="location"] {
+  color: var(--text-white);
+  background: var(--bg-link-hover);
+  text-decoration-thickness: 2px;
+}
+
+/* Accessible bookmark collection panel. */
+.lumi-bookmark-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(72vh, 620px);
+  overflow: auto;
+  margin: auto;
+  padding: 16px;
+  border: 4px outset var(--border-bevel-base);
+  background: var(--bg-white);
+  color: var(--text-main);
+  box-shadow: 8px 8px 0 rgba(0,0,0,.65);
+}
+.lumi-bookmark-dialog[hidden] { display: none !important; }
+.lumi-bookmark-dialog::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0,0,0,.72);
+}
+.lumi-bookmark-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid var(--border-bevel-base);
+  padding-bottom: 8px;
+}
+.lumi-bookmark-dialog-header h2 {
+  margin: 0;
+  color: var(--text-heading);
+  font-size: 1.2em;
+}
+.lumi-bookmark-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lumi-bookmark-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--border-bevel-base);
+  background: var(--bg-main);
+}
+.lumi-bookmark-list a { overflow-wrap: anywhere; }
+.lumi-bookmark-remove {
+  min-height: 34px;
+  padding: 4px 8px;
+  flex: 0 0 auto;
+  background: var(--bg-search);
+  color: var(--text-main);
+}
+.lumi-bookmark-empty {
+  display: block !important;
+  color: var(--text-subtle);
+  padding: 12px !important;
+}
+
+/* Motion should never be required to use the site. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #sparkle-canvas, #confetti-canvas { display: none !important; }
+}
+
+@media (max-width: 700px) {
+  .lumi-toc { max-width: none; }
+  .lumi-toc ol { columns: 1; }
+  .lumi-article-actions > button { flex: 1 1 100%; min-height: 44px; }
+  .lumi-bookmark-dialog { width: calc(100vw - 24px); padding: 12px; }
+  .lumi-bookmark-list li { align-items: flex-start; }
+}
+
+@media print {
+  .lumi-article-actions, .lumi-bookmark-dialog { display: none !important; }
+  .lumi-toc { break-inside: avoid; }
+}
