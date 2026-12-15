@@ -2,39 +2,21 @@
 // Lumi-chan — Fitur interaksi retro kawaii
 // ========================================
 
-/* ---------- Daftar artikel ---------- */
-const articles = [
-  { title: "Beranda", url: "index.html" },
-  { title: "Budaya Jepang", url: "articles/budaya_jepang.html" },
-  { title: "Anime", url: "articles/anime.html" },
-  { title: "Manga", url: "articles/manga.html" },
-  { title: "Musik J-Pop", url: "articles/jpop.html" },
-  { title: "Masakan Jepang", url: "articles/makanan.html" },
-  { title: "Pakaian Tradisional (Kimono)", url: "articles/kimono.html" },
-  { title: "Festival (Matsuri)", url: "articles/festival.html" },
-  { title: "Seni Tradisional", url: "articles/seni.html" },
-  { title: "Shinto dan Buddha", url: "articles/agama.html" },
-  { title: "Bahasa Jepang", url: "articles/bahasa.html" },
-  { title: "Teknologi Jepang", url: "articles/teknologi.html" },
-  { title: "Sejarah Jepang", url: "articles/sejarah.html" },
-  { title: "Sejarah Gelap Jepang", url: "articles/sejarah_gelap.html" },
-  { title: "Olahraga & Seni Bela Diri", url: "articles/olahraga_jepang.html" },
-  { title: "Sastra Jepang", url: "articles/sastra_jepang.html" },
-  { title: "Arsitektur Jepang", url: "articles/arsitektur_jepang.html" },
-  { title: "Taman Jepang", url: "articles/taman_jepang.html" },
-  { title: "Film & Sinema Jepang", url: "articles/cinema_jepang.html" },
-  { title: "Video Game Jepang", url: "articles/game_jepang.html" },
-  { title: "Etika & Sosial Jepang", url: "articles/etika_jepang.html" },
-  { title: "Wilayah & Provinsi Jepang", url: "articles/wilayah_jepang.html" },
-  { title: "Musik Tradisional Jepang", url: "articles/musik_tradisional.html" },
-  { title: "Ikebana", url: "articles/ikebana.html" },
-  { title: "Budaya Pop Jepang", url: "articles/pop_culture.html" },
-  { title: "Cerita Rakyat Jepang", url: "articles/cerita_rakyat.html" },
-  { title: "Tentang Lumi-chan", url: "articles/about.html" },
-  { title: "Buku Tamu", url: "articles/guestbook.html" },
-  { title: "Link & Webring", url: "articles/links.html" }
-];
-
+/* ---------- Katalog artikel statis ---------- */
+let articles = [{ title: "Beranda", url: "index.html", description: "Halaman utama Lumi-chan", keywords: "beranda home" }];
+async function loadArticleCatalog() {
+  const catalogUrl = isArticlePage() ? "../data/articles.json" : "data/articles.json";
+  try {
+    const response = await fetch(catalogUrl, { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const catalog = await response.json();
+    if (!catalog || catalog.schemaVersion !== 1 || !Array.isArray(catalog.articles)) throw new Error("Format katalog tidak valid");
+    const valid = catalog.articles.filter((item) => item && typeof item.title === "string" && item.title.trim() && typeof item.url === "string" && /^articles\/[a-z0-9_-]+\.html$/i.test(item.url));
+    articles = articles.slice(0, 1).concat(valid);
+  } catch (error) {
+    console.error("[Lumi-chan] Katalog artikel gagal dimuat:", error);
+  }
+}
 /* ---------- Penyimpanan lokal yang aman ---------- */
 /* localStorage dapat dinonaktifkan, penuh, atau melempar SecurityError. */
 function storageGet(key, fallback = null) {
@@ -119,7 +101,7 @@ function getArticleSearchText(article) {
     "Budaya Pop Jepang": "cosplay idol harajuku",
     "Cerita Rakyat Jepang": "folktale dongeng momotaro kaguya"
   };
-  return normalizeSearchText([article.title, article.url, aliases[article.title] || ""].join(" "));
+  return normalizeSearchText([article.title, article.url, article.description, article.keywords, article.category, aliases[article.title] || ""].join(" "));
 }
 
 function renderResults(query) {
@@ -208,6 +190,22 @@ if (form) {
   });
 }
 
+/* ---------- Direktori artikel otomatis ---------- */
+function initArticleDirectory() {
+  const container = document.getElementById("articleDirectory");
+  if (!container) return;
+  const list = document.createElement("ul");
+  articles.filter((item) => item.url !== "index.html").forEach((article) => {
+    const row = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = navUrl(article.url);
+    link.textContent = article.title;
+    row.appendChild(link);
+    list.appendChild(row);
+  });
+  container.replaceChildren(list);
+  container.setAttribute("data-article-count", String(list.children.length));
+}
 /* ---------- Counter pengunjung (localStorage) ---------- */
 function initVisitorCounter() {
   const key = "lumichan_visits";
@@ -1441,7 +1439,9 @@ function initRelatedArticles() {
   content.appendChild(section);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  await loadArticleCatalog();
+  initArticleDirectory();
   initVisitorCounter();
   renderNav();            // navigasi sinkron dari daftar artikel
   initWebring();          // webring 90-an: Sebelnya / Acak / Selanjutnya

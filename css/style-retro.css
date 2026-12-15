@@ -1171,3 +1171,10 @@ caption {
 @media print {
   .lumi-theme-toggle { display: none !important; }
 }
+
+/* Phase 4: direktori artikel dari katalog */
+.lumi-article-directory { margin: 1.5em 0; padding: 12px; border: 3px outset var(--border-bevel-base); background: var(--bg-main); }
+.lumi-article-directory summary { color: var(--text-heading); font-weight: bold; cursor: pointer; }
+.lumi-article-directory ul { columns: 2; column-gap: 28px; margin-top: 12px; }
+.lumi-article-directory li { break-inside: avoid; }
+@media (max-width: 560px) { .lumi-article-directory ul { columns: 1; } }

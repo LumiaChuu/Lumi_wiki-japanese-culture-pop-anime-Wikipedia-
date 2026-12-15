@@ -25,7 +25,7 @@ class AssetParser(HTMLParser):
 
 
 def main() -> int:
-    required = ["index.html", "js/main.js", "css/style-retro.css", "robots.txt", "sitemap.xml"]
+    required = ["index.html", "js/main.js", "css/style-retro.css", "robots.txt", "sitemap.xml", "data/articles.json"]
     missing = [path for path in required if not (ROOT / path).is_file()]
     if missing:
         raise SystemExit("Missing required site files: " + ", ".join(missing))

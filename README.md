@@ -6,6 +6,9 @@ A static, fan-made Japanese-culture encyclopedia built with HTML, CSS, and vanil
 
 - `index.html` — homepage and article directory
 - `articles/` — individual encyclopedia pages
+- `data/articles.json` — generated catalog used by navigation, search, and homepage directory
+- `scripts/build_catalog.py` — rebuilds or verifies the article catalog
+- `scripts/create_article.py` — creates a new article from the standard template
 - `css/style-retro.css` — shared responsive styles and visual theme
 - `js/main.js` — shared navigation, search, language selector, and interactive features
 - `robots.txt` and `sitemap.xml` — crawler guidance and public page discovery
@@ -57,7 +60,19 @@ A GitHub Actions workflow runs `node --check js/main.js` and `python scripts/val
 ```bash
 python scripts/validate_site.py
 python scripts/audit_articles.py
+python scripts/build_catalog.py
+python scripts/build_catalog.py --check
 ```
+
+### Add a new article
+
+Create a page without overwriting an existing file:
+
+```bash
+python scripts/create_article.py --slug contoh-artikel --title "Contoh Artikel" --description "Ringkasan singkat artikel." --category "Budaya"
+```
+
+Edit `articles/contoh-artikel.html`, add reliable references, then run `python scripts/build_catalog.py`. Commit the new page and regenerated `data/articles.json` together. The catalog is generated from each page's `<title>`, `<h1>`, description, and optional `article:section` / `keywords` metadata; do not edit the JSON manually.
 
 ## Deployment
 
