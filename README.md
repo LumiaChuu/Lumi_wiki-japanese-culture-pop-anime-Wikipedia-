@@ -49,6 +49,14 @@ Opening `index.html` directly also works for basic browsing, but a local server 
 - Cite reliable sources for factual claims, especially historical and sensitive topics.
 - Check internal links and test both the homepage and at least one nested article page after changes.
 
+## Validation
+
+A GitHub Actions workflow runs `node --check js/main.js` and `python scripts/validate_site.py` on pushes and pull requests. Run the Python check locally with:
+
+```bash
+python scripts/validate_site.py
+```
+
 ## Deployment
 
 The project is configured for GitHub Pages at:
