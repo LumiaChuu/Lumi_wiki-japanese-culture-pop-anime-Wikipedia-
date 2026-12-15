@@ -85,9 +85,9 @@ const form = document.getElementById("searchform");
 function normalizeSearchText(value) {
   return String(value || "")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("id")
-    .replace(/[^\\p{L}\\p{N}]+/gu, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 }
 
@@ -1166,7 +1166,7 @@ function initWebring() {
 
 /* ---------- TOC otomatis dan bookmark artikel ---------- */
 function slugifyHeading(value) {
-  return normalizeSearchText(value).replace(/\\s+/g, "-").replace(/^-|-$/g, "") || "bagian";
+  return normalizeSearchText(value).replace(/\s+/g, "-").replace(/^-|-$/g, "") || "bagian";
 }
 
 function initArticleTools() {
@@ -1197,7 +1197,7 @@ function initArticleTools() {
   const currentFile = currentPath.split("/").pop() || "index.html";
   const article = articles.find((item) => item.url.split("/").pop() === currentFile);
   const articleUrl = article ? article.url : currentPath;
-  const articleTitle = heading ? heading.textContent.trim() : document.title.replace(/\\s*[—|]\\s*Lumi-chan.*$/i, "");
+  const articleTitle = heading ? heading.textContent.trim() : document.title.replace(/\s*[—|]\s*Lumi-chan.*$/i, "");
 
   const BOOKMARK_KEY = "lumichan_bookmarks";
   const getBookmarks = () => {
