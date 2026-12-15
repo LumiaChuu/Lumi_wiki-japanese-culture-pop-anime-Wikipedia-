@@ -22,3 +22,5 @@ jobs:
         run: python scripts/validate_site.py
       - name: Audit article structure and metadata
         run: python scripts/audit_articles.py
+      - name: Verify generated article catalog
+        run: python scripts/build_catalog.py --check
