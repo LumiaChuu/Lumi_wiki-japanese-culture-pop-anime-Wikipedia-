@@ -1352,6 +1352,95 @@ function initArticleTools() {
   }
 }
 
+
+
+/* ---------- Phase 2: tema pilihan pengguna ---------- */
+const LUMI_THEMES = [
+  { id: "terminal", label: "Terminal", description: "Hijau CRT klasik" },
+  { id: "sakura", label: "Sakura", description: "Pink terang" },
+  { id: "midnight", label: "Midnight", description: "Biru malam" }
+];
+
+function initThemeSwitcher() {
+  const header = document.getElementById("header");
+  if (!header || document.getElementById("lumiThemeToggle")) return;
+
+  const savedTheme = storageGet("lumichan_theme", "terminal");
+  let currentIndex = Math.max(0, LUMI_THEMES.findIndex((theme) => theme.id === savedTheme));
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = "lumiThemeToggle";
+  button.className = "lumi-theme-toggle";
+
+  function applyTheme() {
+    const theme = LUMI_THEMES[currentIndex];
+    document.documentElement.dataset.lumiTheme = theme.id;
+    button.textContent = "◐ Tema: " + theme.label;
+    button.title = theme.description + " — klik untuk mengganti tema";
+    button.setAttribute("aria-label", "Tema saat ini " + theme.label + ". Ganti tema.");
+    storageSet("lumichan_theme", theme.id);
+  }
+
+  button.addEventListener("click", () => {
+    currentIndex = (currentIndex + 1) % LUMI_THEMES.length;
+    applyTheme();
+  });
+
+  const controls = header.querySelector(".atmosphere-controls");
+  if (controls) controls.insertAdjacentElement("beforebegin", button);
+  else header.appendChild(button);
+  applyTheme();
+}
+
+/* ---------- Phase 2: artikel terkait berbasis topik ---------- */
+const ARTICLE_GROUPS = [
+  ["budaya_jepang.html", "etika_jepang.html", "sejarah.html", "wilayah_jepang.html", "bahasa.html"],
+  ["anime.html", "manga.html", "pop_culture.html", "game_jepang.html", "cinema_jepang.html"],
+  ["jpop.html", "musik_tradisional.html", "sastra_jepang.html", "cerita_rakyat.html"],
+  ["makanan.html", "festival.html", "kimono.html", "agama.html"],
+  ["seni.html", "ikebana.html", "arsitektur_jepang.html", "taman_jepang.html"],
+  ["teknologi.html", "sejarah_gelap.html", "olahraga_jepang.html"]
+];
+
+function initRelatedArticles() {
+  const content = document.querySelector("#mw-content .mw-parser-output");
+  if (!content || content.querySelector("h2[id*='artikel-terkait'], h2.related-heading")) return;
+
+  const existingRelated = Array.from(content.querySelectorAll("h2"))
+    .some((heading) => /artikel terkait|related articles/i.test(heading.textContent));
+  if (existingRelated) return;
+
+  const currentFile = window.location.pathname.split("/").pop() || "";
+  const group = ARTICLE_GROUPS.find((items) => items.includes(currentFile));
+  if (!group) return;
+
+  const related = group
+    .filter((file) => file !== currentFile)
+    .map((file) => articles.find((article) => article.url.split("/").pop() === file))
+    .filter(Boolean)
+    .slice(0, 4);
+  if (!related.length) return;
+
+  const section = document.createElement("section");
+  section.className = "lumi-related-articles";
+  const heading = document.createElement("h2");
+  heading.className = "related-heading";
+  heading.textContent = "Jelajahi Artikel Terkait";
+  const list = document.createElement("ul");
+
+  related.forEach((article) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = navUrl(article.url);
+    link.textContent = article.title;
+    item.appendChild(link);
+    list.appendChild(item);
+  });
+
+  section.append(heading, list);
+  content.appendChild(section);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initVisitorCounter();
   renderNav();            // navigasi sinkron dari daftar artikel
@@ -1368,6 +1457,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initAtmosphereControls();// FITUR DINAMIS: kontrol atmosfer CRT
   initLanguage();             // FITUR BARU: pemilih bahasa (id default, en, ja)
   initArticleTools();         // Daftar isi otomatis dan bookmark artikel
+  initThemeSwitcher();        // Phase 2: pilihan tema yang tersimpan
+  initRelatedArticles();      // Phase 2: rekomendasi artikel terkait
 });
 
 // Expose toggle untuk HTML inline
