@@ -1,0 +1,56 @@
+# Lumi-chan — Kawaii Jepang Corner
+
+A static, fan-made Japanese-culture encyclopedia built with HTML, CSS, and vanilla JavaScript. The visual identity intentionally keeps its retro CRT / 1990s web aesthetic.
+
+## Project structure
+
+- `index.html` — homepage and article directory
+- `articles/` — individual encyclopedia pages
+- `css/style-retro.css` — shared responsive styles and visual theme
+- `js/main.js` — shared navigation, search, language selector, and interactive features
+- `robots.txt` and `sitemap.xml` — crawler guidance and public page discovery
+
+## Run locally
+
+Because the site is static, no build step or package manager is required.
+
+1. Clone the repository.
+2. Open the project directory in a terminal.
+3. Start a local static server, for example:
+
+   ```bash
+   python -m http.server 8000
+   ```
+
+4. Visit [http://localhost:8000](http://localhost:8000).
+
+Opening `index.html` directly also works for basic browsing, but a local server is recommended for consistent browser behavior.
+
+## Current browser features
+
+- Shared article navigation and title/keyword search
+- Indonesian, English, and Japanese UI translations
+- Automatically generated article table of contents
+- Local article bookmarks
+- Reading progress, back-to-top control, and optional chiptune audio
+- CRT atmosphere controls and responsive layouts
+
+## Data and privacy notes
+
+- Bookmarks, language preference, guestbook entries, theme settings, and the visit counter are stored in the current browser via `localStorage`.
+- These values are local to one browser/device. The visit counter is **not** a global analytics counter.
+- Clearing browser site data removes locally stored bookmarks and guestbook entries.
+- The guestbook is a local demonstration feature, not a shared public message service.
+
+## Contributing
+
+- Keep the site deployable as static files unless a concrete requirement justifies a build system or backend.
+- Preserve the existing retro visual identity while maintaining keyboard accessibility and reduced-motion support.
+- Cite reliable sources for factual claims, especially historical and sensitive topics.
+- Check internal links and test both the homepage and at least one nested article page after changes.
+
+## Deployment
+
+The project is configured for GitHub Pages at:
+
+https://lumiachuu.github.io/Lumi_wiki-japanese-culture-pop-anime-Wikipedia-/
