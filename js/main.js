@@ -449,7 +449,9 @@ function initGuestbook() {
   if (!form || !list) return;
 
   const KEY = "lumichan_guestbook";
-  let entries = parseStoredJSON(KEY, []);\n  if (!Array.isArray(entries)) entries = [];\n  entries = entries.filter((entry) => entry && typeof entry.name === "string" && typeof entry.msg === "string" && typeof entry.date === "string").slice(-100);
+  let entries = parseStoredJSON(KEY, []);
+  if (!Array.isArray(entries)) entries = [];
+  entries = entries.filter((entry) => entry && typeof entry.name === "string" && typeof entry.msg === "string" && typeof entry.date === "string").slice(-100);
 
   function render() {
     list.innerHTML = "";
@@ -479,7 +481,8 @@ function initGuestbook() {
       name, msg,
       date: new Date().toLocaleDateString("id-ID", { weekday: "short", year: "numeric", month: "short", day: "numeric" })
     });
-    entries = entries.slice(-100);\n    storageSet(KEY, JSON.stringify(entries));
+    entries = entries.slice(-100);
+    storageSet(KEY, JSON.stringify(entries));
     form.reset();
     render();
   });
@@ -1363,7 +1366,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initReadingProgress();  // FITUR DINAMIS: progress baca
   initRandomFact();       // FITUR DINAMIS: fakta Jepang acak
   initAtmosphereControls();// FITUR DINAMIS: kontrol atmosfer CRT
-  initLanguage();             // FITUR BARU: pemilih bahasa (id default, en, ja)\n  initArticleTools();         // Daftar isi otomatis dan bookmark artikel
+  initLanguage();             // FITUR BARU: pemilih bahasa (id default, en, ja)
+  initArticleTools();         // Daftar isi otomatis dan bookmark artikel
 });
 
 // Expose toggle untuk HTML inline
