@@ -35,45 +35,171 @@ const articles = [
   { title: "Link & Webring", url: "articles/links.html" }
 ];
 
+/* ---------- Penyimpanan lokal yang aman ---------- */
+/* localStorage dapat dinonaktifkan, penuh, atau melempar SecurityError. */
+function storageGet(key, fallback = null) {
+  try {
+    const value = window.localStorage.getItem(key);
+    return value === null ? fallback : value;
+  } catch (error) {
+    console.warn("[Lumi-chan] Penyimpanan lokal tidak tersedia:", error);
+    return fallback;
+  }
+}
+
+function storageSet(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch (error) {
+    console.warn("[Lumi-chan] Gagal menyimpan data lokal:", error);
+    return false;
+  }
+}
+
+function storageRemove(key) {
+  try {
+    window.localStorage.removeItem(key);
+    return true;
+  } catch (error) {
+    console.warn("[Lumi-chan] Gagal menghapus data lokal:", error);
+    return false;
+  }
+}
+
+function parseStoredJSON(key, fallback) {
+  try {
+    const value = storageGet(key);
+    return value === null ? fallback : JSON.parse(value);
+  } catch (error) {
+    console.warn("[Lumi-chan] Data lokal tidak valid:", key, error);
+    return fallback;
+  }
+}
+
 const input = document.getElementById("searchInput");
 const results = document.getElementById("searchResults");
 const form = document.getElementById("searchform");
 
 /* ---------- Pencarian ---------- */
-function renderResults(query) {
-  if (!results) return;
-  results.innerHTML = "";
-  const q = query.toLowerCase().trim();
-  if (!q) { results.style.display = "none"; return; }
-  const matches = articles.filter(a => a.title.toLowerCase().includes(q));
-  if (matches.length === 0) {
-    results.innerHTML = "<div style='padding:6px 10px; font-size:0.9em; color:#8b008b; font-family:Comic Sans MS,cursive;'>Hmm, tidak ditemukan coba lagi ya~</div>";
-    results.style.display = "block";
-    return;
-  }
-  matches.forEach(a => {
-    const el = document.createElement("a");
-    el.href = a.url;
-    el.textContent = a.title;
-    results.appendChild(el);
-  });
-  results.style.display = "block";
+function normalizeSearchText(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .toLocaleLowerCase("id")
+    .replace(/[^\\p{L}\\p{N}]+/gu, " ")
+    .trim();
 }
 
-if (input) {
-  input.addEventListener("input", (e) => renderResults(e.target.value));
-  input.addEventListener("focus", () => { if (input.value.trim()) renderResults(input.value); });
+function getArticleSearchText(article) {
+  const aliases = {
+    "Budaya Jepang": "tradisi adat masyarakat sejarah seni",
+    "Anime": "animasi kartun studio otaku",
+    "Manga": "komik ilustrasi shonen shojo seinen",
+    "Musik J-Pop": "jpop pop idol lagu musik",
+    "Masakan Jepang": "kuliner makanan sushi ramen",
+    "Pakaian Tradisional (Kimono)": "kimono yukata fashion pakaian",
+    "Festival (Matsuri)": "matsuri perayaan upacara festival",
+    "Seni Tradisional": "ikebana kaligrafi kerajinan",
+    "Shinto dan Buddha": "agama kuil shrine buddhisme",
+    "Bahasa Jepang": "nihongo hiragana katakana kanji",
+    "Teknologi Jepang": "inovasi robot otomotif elektronik",
+    "Sejarah Jepang": "era edo meiji sejarah",
+    "Sejarah Gelap Jepang": "perang sejarah militer dokumenter",
+    "Olahraga & Seni Bela Diri": "sumo judo karate kendo",
+    "Sastra Jepang": "literatur haiku novel puisi",
+    "Arsitektur Jepang": "bangunan rumah kuil",
+    "Taman Jepang": "zen taman lanskap",
+    "Film & Sinema Jepang": "film cinema sutradara",
+    "Video Game Jepang": "game gim konsol permainan",
+    "Etika & Sosial Jepang": "etiket sopan santun masyarakat",
+    "Wilayah & Provinsi Jepang": "prefektur daerah kota hokkaido tokyo",
+    "Musik Tradisional Jepang": "gagaku koto shamisen taiko",
+    "Ikebana": "bunga merangkai tanaman wabi sabi",
+    "Budaya Pop Jepang": "cosplay idol harajuku",
+    "Cerita Rakyat Jepang": "folktale dongeng momotaro kaguya"
+  };
+  return normalizeSearchText([article.title, article.url, aliases[article.title] || ""].join(" "));
+}
+
+function renderResults(query) {
+  if (!results) return [];
+  results.replaceChildren();
+  const normalizedQuery = normalizeSearchText(query);
+  const terms = normalizedQuery.split(" ").filter(Boolean);
+  if (!terms.length) {
+    results.hidden = true;
+    if (input) input.setAttribute("aria-expanded", "false");
+    return [];
+  }
+
+  const matches = articles
+    .map((article) => {
+      const searchable = getArticleSearchText(article);
+      const matchedTerms = terms.filter((term) => searchable.includes(term));
+      return { article, score: matchedTerms.length, exactTitle: normalizeSearchText(article.title).startsWith(normalizedQuery) };
+    })
+    .filter((item) => item.score === terms.length)
+    .sort((a, b) => Number(b.exactTitle) - Number(a.exactTitle) || b.score - a.score || a.article.title.localeCompare(b.article.title, "id"))
+    .slice(0, 8);
+
+  if (!matches.length) {
+    const empty = document.createElement("div");
+    empty.className = "search-empty";
+    empty.textContent = "Hmm, belum ketemu. Coba kata kunci lain ya~";
+    empty.setAttribute("role", "status");
+    results.appendChild(empty);
+  } else {
+    matches.forEach(({ article }) => {
+      const link = document.createElement("a");
+      link.href = navUrl(article.url);
+      link.textContent = article.title;
+      link.setAttribute("role", "option");
+      results.appendChild(link);
+    });
+  }
+
+  results.hidden = false;
+  if (input) input.setAttribute("aria-expanded", "true");
+  return matches.map((item) => item.article);
+}
+
+if (input && results) {
+  input.setAttribute("aria-controls", "searchResults");
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("autocomplete", "off");
+  results.setAttribute("role", "listbox");
+  results.hidden = true;
+  input.addEventListener("input", (event) => renderResults(event.target.value));
+  input.addEventListener("focus", () => {
+    if (input.value.trim()) renderResults(input.value);
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      results.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+    }
+    if (event.key === "Enter" && !results.hidden) {
+      const firstResult = results.querySelector("a");
+      if (firstResult) {
+        event.preventDefault();
+        window.location.href = firstResult.href;
+      }
+    }
+  });
 }
 
 if (form) {
-  document.addEventListener("click", (e) => {
-    if (!form.contains(e.target)) results.style.display = "none";
+  document.addEventListener("click", (event) => {
+    if (!form.contains(event.target) && results && !results.contains(event.target)) {
+      results.hidden = true;
+      if (input) input.setAttribute("aria-expanded", "false");
+    }
   });
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!input.value.trim()) return;
-    const q = input.value.trim().toLowerCase();
-    const matches = articles.filter((a) => a.title.toLowerCase().includes(q));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!input || !input.value.trim()) return;
+    const matches = renderResults(input.value);
     if (matches.length) window.location.href = navUrl(matches[0].url);
   });
 }
@@ -81,14 +207,15 @@ if (form) {
 /* ---------- Counter pengunjung (localStorage) ---------- */
 function initVisitorCounter() {
   const key = "lumichan_visits";
-  let visits = localStorage.getItem(key);
-  if (!visits) visits = 1;
-  else visits = parseInt(visits, 10) + 1;
-  localStorage.setItem(key, visits);
+  const stored = Number.parseInt(storageGet(key, "0"), 10);
+  const visits = Number.isSafeInteger(stored) && stored >= 0 ? stored + 1 : 1;
+  storageSet(key, String(visits));
 
-  const els = document.querySelectorAll(".visitor-count");
   const padded = String(visits).padStart(6, "0");
-  els.forEach(el => { el.textContent = padded; });
+  document.querySelectorAll(".visitor-count").forEach((el) => {
+    el.textContent = padded;
+    el.setAttribute("aria-label", "Jumlah kunjungan dari browser ini");
+  });
 }
 
 /* ---------- Musik chiptune (Web Audio API) ---------- */
@@ -317,7 +444,7 @@ function initGuestbook() {
   if (!form || !list) return;
 
   const KEY = "lumichan_guestbook";
-  let entries = JSON.parse(localStorage.getItem(KEY) || "[]");
+  let entries = parseStoredJSON(KEY, []);\n  if (!Array.isArray(entries)) entries = [];\n  entries = entries.filter((entry) => entry && typeof entry.name === "string" && typeof entry.msg === "string" && typeof entry.date === "string").slice(-100);
 
   function render() {
     list.innerHTML = "";
@@ -347,7 +474,7 @@ function initGuestbook() {
       name, msg,
       date: new Date().toLocaleDateString("id-ID", { weekday: "short", year: "numeric", month: "short", day: "numeric" })
     });
-    localStorage.setItem(KEY, JSON.stringify(entries));
+    entries = entries.slice(-100);\n    storageSet(KEY, JSON.stringify(entries));
     form.reset();
     render();
   });
@@ -718,7 +845,7 @@ const TITLE_KEY_MAP = {
 
 /* ---------- Bahasa tersimpan ---------- */
 function getSavedLang() {
-  return localStorage.getItem(I18N.storageKey) || I18N.defaultLang;
+  return storageGet(I18N.storageKey, I18N.defaultLang) || I18N.defaultLang;
 }
 function currentLang() {
   return localStorage.getItem(I18N.storageKey) || I18N.defaultLang;
@@ -792,7 +919,7 @@ function applyLanguage(lang) {
 /* ---------- Ganti bahasa ---------- */
 function setLanguage(lang) {
   if (!I18N.langs.includes(lang)) lang = I18N.defaultLang;
-  localStorage.setItem(I18N.storageKey, lang);
+  storageSet(I18N.storageKey, lang);
   applyLanguage(lang);
   updateLangSelector(lang);
 }
@@ -982,21 +1109,21 @@ function initAtmosphereControls() {
   const btns = document.querySelectorAll(".atm-btn");
   const body = document.body;
   if (!btns.length) return;
-  const saved = localStorage.getItem("lumichan_atm") || "";
+  const saved = storageGet("lumichan_atm", "") || "";
   if (saved) body.classList.add("atm-" + saved);
   btns.forEach(btn => {
     if (btn.dataset.atm === saved) btn.classList.add("active");
     btn.addEventListener("click", () => {
       const mode = btn.dataset.atm;
       if (mode === "reset") {
-        localStorage.removeItem("lumichan_atm");
+        storageRemove("lumichan_atm");
         body.className = body.className.replace(/\batm-\S+/g, "").trim();
         btns.forEach(b => b.classList.remove("active"));
         return;
       }
       body.classList.remove("atm-scanlines", "atm-grain", "atm-curvature");
       body.classList.add("atm-" + mode);
-      localStorage.setItem("lumichan_atm", mode);
+      storageSet("lumichan_atm", mode);
       btns.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
     });
@@ -1031,6 +1158,192 @@ function initWebring() {
 }
 
 /* ---------- Inisialisasi saat DOM siap ---------- */
+
+/* ---------- TOC otomatis dan bookmark artikel ---------- */
+function slugifyHeading(value) {
+  return normalizeSearchText(value).replace(/\\s+/g, "-").replace(/^-|-$/g, "") || "bagian";
+}
+
+function initArticleTools() {
+  const content = document.getElementById("mw-content");
+  if (!content) return;
+
+  const heading = content.querySelector("h1");
+  const sections = Array.from(content.querySelectorAll(".mw-parser-output h2, h2"));
+  const actions = document.createElement("div");
+  actions.className = "lumi-article-actions";
+
+  const bookmarkButton = document.createElement("button");
+  bookmarkButton.type = "button";
+  bookmarkButton.className = "lumi-bookmark-button";
+  bookmarkButton.setAttribute("aria-pressed", "false");
+
+  const collectionButton = document.createElement("button");
+  collectionButton.type = "button";
+  collectionButton.className = "lumi-collection-button";
+  collectionButton.textContent = "☆ Koleksi tersimpan";
+  collectionButton.setAttribute("aria-haspopup", "dialog");
+
+  actions.append(bookmarkButton, collectionButton);
+  if (heading) heading.insertAdjacentElement("afterend", actions);
+  else content.insertAdjacentElement("afterbegin", actions);
+
+  const currentPath = window.location.pathname;
+  const currentFile = currentPath.split("/").pop() || "index.html";
+  const article = articles.find((item) => item.url.split("/").pop() === currentFile);
+  const articleUrl = article ? article.url : currentPath;
+  const articleTitle = heading ? heading.textContent.trim() : document.title.replace(/\\s*[—|]\\s*Lumi-chan.*$/i, "");
+
+  const BOOKMARK_KEY = "lumichan_bookmarks";
+  const getBookmarks = () => {
+    const saved = parseStoredJSON(BOOKMARK_KEY, []);
+    return Array.isArray(saved) ? saved.filter((item) => item && typeof item.url === "string" && typeof item.title === "string") : [];
+  };
+
+  const isSaved = () => getBookmarks().some((item) => item.url === articleUrl);
+  const updateBookmarkButton = () => {
+    const saved = isSaved();
+    bookmarkButton.textContent = saved ? "★ Tersimpan" : "☆ Simpan artikel";
+    bookmarkButton.setAttribute("aria-pressed", String(saved));
+    bookmarkButton.classList.toggle("is-saved", saved);
+  };
+
+  const dialog = document.createElement("section");
+  dialog.className = "lumi-bookmark-dialog";
+  dialog.hidden = true;
+  dialog.setAttribute("role", "dialog");
+  dialog.setAttribute("aria-modal", "true");
+  dialog.setAttribute("aria-labelledby", "lumiBookmarkTitle");
+
+  const dialogHeader = document.createElement("div");
+  dialogHeader.className = "lumi-bookmark-dialog-header";
+  const dialogTitle = document.createElement("h2");
+  dialogTitle.id = "lumiBookmarkTitle";
+  dialogTitle.textContent = "Koleksi artikel";
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.className = "lumi-bookmark-close";
+  closeButton.textContent = "Tutup";
+  closeButton.setAttribute("aria-label", "Tutup koleksi artikel");
+  dialogHeader.append(dialogTitle, closeButton);
+  const list = document.createElement("ul");
+  list.className = "lumi-bookmark-list";
+  dialog.append(dialogHeader, list);
+  document.body.appendChild(dialog);
+
+  function renderBookmarks() {
+    const saved = getBookmarks();
+    list.replaceChildren();
+    if (!saved.length) {
+      const empty = document.createElement("li");
+      empty.className = "lumi-bookmark-empty";
+      empty.textContent = "Belum ada artikel tersimpan. Simpan artikel favoritmu di sini~";
+      list.appendChild(empty);
+    } else {
+      saved.forEach((item) => {
+        const row = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = navUrl(item.url);
+        link.textContent = item.title;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Hapus";
+        remove.className = "lumi-bookmark-remove";
+        remove.setAttribute("aria-label", "Hapus " + item.title + " dari koleksi");
+        remove.addEventListener("click", () => {
+          storageSet(BOOKMARK_KEY, JSON.stringify(getBookmarks().filter((savedItem) => savedItem.url !== item.url)));
+          renderBookmarks();
+          updateBookmarkButton();
+        });
+        row.append(link, remove);
+        list.appendChild(row);
+      });
+    }
+    collectionButton.textContent = "☆ Koleksi tersimpan (" + saved.length + ")";
+  }
+
+  function openDialog() {
+    renderBookmarks();
+    dialog.hidden = false;
+    closeButton.focus();
+  }
+  function closeDialog() {
+    dialog.hidden = true;
+    collectionButton.focus();
+  }
+
+  bookmarkButton.addEventListener("click", () => {
+    const saved = getBookmarks();
+    if (isSaved()) {
+      storageSet(BOOKMARK_KEY, JSON.stringify(saved.filter((item) => item.url !== articleUrl)));
+    } else {
+      saved.push({ url: articleUrl, title: articleTitle, savedAt: new Date().toISOString() });
+      storageSet(BOOKMARK_KEY, JSON.stringify(saved.slice(-100)));
+    }
+    updateBookmarkButton();
+    renderBookmarks();
+  });
+  collectionButton.addEventListener("click", openDialog);
+  closeButton.addEventListener("click", closeDialog);
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) closeDialog();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !dialog.hidden) closeDialog();
+  });
+
+  updateBookmarkButton();
+  renderBookmarks();
+
+  if (sections.length >= 2) {
+    const toc = document.createElement("nav");
+    toc.className = "lumi-toc";
+    toc.setAttribute("aria-label", "Daftar isi artikel");
+    const tocTitle = document.createElement("h2");
+    tocTitle.textContent = "Daftar isi";
+    const tocList = document.createElement("ol");
+    const links = [];
+
+    sections.forEach((section, index) => {
+      if (!section.id) {
+        const base = slugifyHeading(section.textContent);
+        let candidate = base;
+        let suffix = 2;
+        while (document.getElementById(candidate)) candidate = base + "-" + suffix++;
+        section.id = candidate;
+      }
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = "#" + section.id;
+      link.textContent = section.textContent.trim();
+      link.addEventListener("click", () => {
+        links.forEach((entry) => entry.removeAttribute("aria-current"));
+        link.setAttribute("aria-current", "location");
+      });
+      item.appendChild(link);
+      tocList.appendChild(item);
+      links.push(link);
+    });
+
+    toc.append(tocTitle, tocList);
+    actions.insertAdjacentElement("afterend", toc);
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const activeIndex = sections.indexOf(entry.target);
+          links.forEach((link, index) => {
+            if (index === activeIndex) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        });
+      }, { rootMargin: "-15% 0px -70% 0px" });
+      sections.forEach((section) => observer.observe(section));
+    }
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initVisitorCounter();
   renderNav();            // navigasi sinkron dari daftar artikel
@@ -1045,7 +1358,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initReadingProgress();  // FITUR DINAMIS: progress baca
   initRandomFact();       // FITUR DINAMIS: fakta Jepang acak
   initAtmosphereControls();// FITUR DINAMIS: kontrol atmosfer CRT
-  initLanguage();             // FITUR BARU: pemilih bahasa (id default, en, ja)
+  initLanguage();             // FITUR BARU: pemilih bahasa (id default, en, ja)\n  initArticleTools();         // Daftar isi otomatis dan bookmark artikel
 });
 
 // Expose toggle untuk HTML inline
