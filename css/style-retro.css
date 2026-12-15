@@ -1055,3 +1055,119 @@ caption {
   .lumi-article-actions, .lumi-bookmark-dialog { display: none !important; }
   .lumi-toc { break-inside: avoid; }
 }
+
+
+/* ================================================================
+   PHASE 2 — tema alternatif dan artikel terkait
+   ================================================================ */
+:root[data-lumi-theme="sakura"] {
+  --bg-main: #fff1f7;
+  --bg-tile: #ffe3ef;
+  --bg-white: #fffafd;
+  --bg-nav: #fff0f6;
+  --bg-infobox: #fff5fa;
+  --bg-infobox-head: #ffd6e8;
+  --bg-footer: #ffeaf3;
+  --bg-button: #e84b91;
+  --bg-button-hover: #d9367e;
+  --bg-button-active: #bd286b;
+  --bg-search: #ffe6f0;
+  --bg-search-hover: #ffd6e8;
+  --bg-music-off: #ffe6f0;
+  --bg-music-on: #e84b91;
+  --bg-table-head: #ffd6e8;
+  --bg-link-hover: #ffe0ed;
+  --bg-selection: #e84b91;
+  --text-main: #482337;
+  --text-heading: #a51d5d;
+  --text-link: #a51d5d;
+  --text-link-visited: #7b3970;
+  --text-link-active: #d9367e;
+  --text-subtle: #875d72;
+  --text-white: #ffffff;
+  --border-bevel-light: #ffffff;
+  --border-bevel-dark: #c98ba8;
+  --border-bevel-base: #e6a9c5;
+  --scrollbar-track: #fff1f7;
+  --scrollbar-thumb: #e84b91;
+  --scrollbar-button: #ffd6e8;
+  --shadow: 6px 6px 0 rgba(139, 54, 96, .22);
+  --sparkle: #e84b91;
+}
+
+:root[data-lumi-theme="midnight"] {
+  --bg-main: #101426;
+  --bg-tile: #171e35;
+  --bg-white: #171d31;
+  --bg-nav: #10172b;
+  --bg-infobox: #1b2440;
+  --bg-infobox-head: #26345a;
+  --bg-footer: #10172b;
+  --bg-button: #7c83ff;
+  --bg-button-hover: #656de8;
+  --bg-button-active: #5159c7;
+  --bg-search: #202a49;
+  --bg-search-hover: #293657;
+  --bg-music-off: #202a49;
+  --bg-music-on: #7c83ff;
+  --bg-table-head: #26345a;
+  --bg-link-hover: #26345a;
+  --bg-selection: #7c83ff;
+  --text-main: #e3e9ff;
+  --text-heading: #a9b2ff;
+  --text-link: #a9b2ff;
+  --text-link-visited: #c4a5ff;
+  --text-link-active: #d5dcff;
+  --text-subtle: #9aa8cc;
+  --text-white: #ffffff;
+  --border-bevel-light: #56648c;
+  --border-bevel-dark: #080d1b;
+  --border-bevel-base: #465477;
+  --scrollbar-track: #101426;
+  --scrollbar-thumb: #7c83ff;
+  --scrollbar-button: #202a49;
+  --shadow: 6px 6px 0 #080d1b;
+  --sparkle: #a9b2ff;
+}
+
+.lumi-theme-toggle {
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 3px outset var(--border-bevel-base);
+  background: var(--bg-search);
+  color: var(--text-main);
+  font: 700 .78em var(--font-title);
+  cursor: pointer;
+}
+.lumi-theme-toggle:hover {
+  background: var(--bg-link-hover);
+  color: var(--text-heading);
+}
+.lumi-related-articles {
+  margin: 28px 0 12px;
+  padding: 12px 16px;
+  border: 3px outset var(--border-bevel-base);
+  background: var(--bg-main);
+}
+.lumi-related-articles h2 {
+  margin: 0 0 8px;
+  border: 0;
+  padding: 0;
+  color: var(--text-heading);
+  font-size: 1.15em;
+}
+.lumi-related-articles ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding-left: 22px;
+}
+.lumi-related-articles li { margin: 2px 0; }
+
+@media (max-width: 700px) {
+  .lumi-theme-toggle { width: 100%; min-height: 40px; }
+}
+@media print {
+  .lumi-theme-toggle { display: none !important; }
+}
