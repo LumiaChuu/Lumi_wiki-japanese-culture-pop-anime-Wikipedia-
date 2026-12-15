@@ -129,6 +129,7 @@ function renderResults(query) {
   const terms = normalizedQuery.split(" ").filter(Boolean);
   if (!terms.length) {
     results.hidden = true;
+    results.style.display = "none";
     if (input) input.setAttribute("aria-expanded", "false");
     return [];
   }
@@ -160,6 +161,7 @@ function renderResults(query) {
   }
 
   results.hidden = false;
+  results.style.display = "block";
   if (input) input.setAttribute("aria-expanded", "true");
   return matches.map((item) => item.article);
 }
@@ -177,6 +179,7 @@ if (input && results) {
   input.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       results.hidden = true;
+      results.style.display = "none";
       input.setAttribute("aria-expanded", "false");
     }
     if (event.key === "Enter" && !results.hidden) {
@@ -193,6 +196,7 @@ if (form) {
   document.addEventListener("click", (event) => {
     if (!form.contains(event.target) && results && !results.contains(event.target)) {
       results.hidden = true;
+      results.style.display = "none";
       if (input) input.setAttribute("aria-expanded", "false");
     }
   });
@@ -380,6 +384,7 @@ function initSparkles() {
     document.body.appendChild(canvas);
   }
   const ctx = canvas.getContext("2d");
+  if (!ctx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let width, height;
   const particles = [];
   const colors = ["#ff69b4", "#ffb6c1", "#dda0dd", "#fff0f5", "#ffff00", "#ff1493"];
@@ -420,14 +425,14 @@ function initSparkles() {
   window.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 
   function loop() {
-    if (Math.random() < 0.4) {
+    if (document.hidden) { requestAnimationFrame(loop); return; }
+    if (mouse.x > 0 && Math.random() < 0.25 && particles.length < 80) {
       particles.push(new Sparkle(mouse.x, mouse.y));
     }
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.update();
       if (p.life <= 0 || p.size < 0.5) particles.splice(i, 1);
-      else p.draw();
     }
     ctx.clearRect(0, 0, width, height);
     for (const p of particles) p.draw();
@@ -848,7 +853,7 @@ function getSavedLang() {
   return storageGet(I18N.storageKey, I18N.defaultLang) || I18N.defaultLang;
 }
 function currentLang() {
-  return localStorage.getItem(I18N.storageKey) || I18N.defaultLang;
+  return storageGet(I18N.storageKey, I18N.defaultLang) || I18N.defaultLang;
 }
 
 /* Judul nav sesuai bahasa (dikunci ke judul asli di array `articles`) */
@@ -959,13 +964,13 @@ function updateLangSelector(lang) {
 
 function initLanguage() {
   buildLangSelector();
-  const saved = localStorage.getItem(I18N.storageKey);
+  const saved = storageGet(I18N.storageKey, null);
   let lang = saved;
   if (!lang) {
     // Deteksi bahasa browser saat pertama kali kunjungan
     const browserLang = (navigator.language || navigator.userLanguage || "id").slice(0, 2);
     lang = I18N.langs.includes(browserLang) ? browserLang : I18N.defaultLang;
-    localStorage.setItem(I18N.storageKey, lang);
+    storageSet(I18N.storageKey, lang);
   }
   setLanguage(lang);
 }
