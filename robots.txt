@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lumiachuu.github.io/Lumi_wiki-japanese-culture-pop-anime-Wikipedia-/sitemap.xml
